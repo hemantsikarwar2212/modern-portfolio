@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { REALM_DATA } from './data/realmData';
+import { useAudioSfx } from './hooks/useAudioSfx';
 import BackgroundShader from './components/BackgroundShader';
 import SystemBanner from './components/SystemBanner';
 import Navbar from './components/Navbar';
@@ -17,6 +18,16 @@ export default function App() {
   const [hunterLevel, setHunterLevel] = useState(149);
   const [strengthStat, setStrengthStat] = useState(320);
   const [agilityStat, setAgilityStat] = useState(312);
+
+  const {
+    isAudioActive,
+    isPlaying,
+    playClickSfx,
+    playThemeSfx,
+    playDenDenMushi,
+    playLevelUpSfx,
+    playPrimaryActionSfx
+  } = useAudioSfx();
 
   const [notification, setNotification] = useState({
     visible: false,
@@ -72,18 +83,20 @@ export default function App() {
     }
   }, [currentRealm, isDark]);
 
-  // Activate Realm
+  // Activate Realm with Sound FX
   const handleSelectRealm = (key) => {
     if (key === realmKey) return;
     setRealmKey(key);
+    playThemeSfx(key);
     const data = REALM_DATA[key];
     if (data) {
       showNotification(`REALM ENGAGED: ${data.heroTitleHighlight}`, `${data.sfxText} // Protocol Re-calibrated.`);
     }
   };
 
-  // Primary Action Button Trigger
+  // Primary Action Button Trigger with Audio
   const handleActionPrimary = () => {
+    playPrimaryActionSfx(realmKey);
     if (realmKey === 'jinwoo') {
       showNotification('S-RANK GATE BREACHED!', 'Entering Demon Castle Floor 100 with Shadow Commanders.', 'door_sliding');
     } else if (realmKey === 'goku') {
@@ -97,23 +110,29 @@ export default function App() {
     }
   };
 
-  // Secondary Action Button Trigger
+  // Secondary Action Button Trigger with Audio
   const handleActionSecondary = () => {
-    if (realmKey === 'jinwoo') {
+    if (realmKey === 'luffy') {
+      playDenDenMushi();
+      showNotification('DEN DEN MUSHI ACTIVATED', 'Puru-puru-puru... Gacha! Line connected to Heart Pirates.', 'ring_volume');
+    } else if (realmKey === 'jinwoo') {
+      playThemeSfx('jinwoo');
       showNotification('SHADOW SUMMON: 일어나라 (ARISE)', '130,000 Shadow Soldiers extracted from the darkness!', 'groups');
     } else if (realmKey === 'goku') {
+      playThemeSfx('goku');
       showNotification('TELEPATHIC KI SIGNAL', 'Sacred Kai received transmission across galaxies.', 'psychology');
     } else if (realmKey === 'ichigo') {
+      playThemeSfx('ichigo');
       showNotification('GETSUGA TENSHO!', 'Jet-black blade aura unleashed. Piercing spiritual armor.', 'cyclone');
     } else if (realmKey === 'naruto') {
+      playThemeSfx('naruto');
       showNotification('SAGE MODE SENJUTSU BALANCE', 'Natural energy stabilized. Toad Sage eyelids glowing orange.', 'spa');
-    } else {
-      showNotification('DEN DEN MUSHI ACTIVATED', 'Puru-puru-puru... Gacha! Line connected to Heart Pirates.', 'ring_volume');
     }
   };
 
   // Special Action Trigger (Level up / Ki Charge)
   const handleActionSpecial = () => {
+    playLevelUpSfx();
     const nextLvl = hunterLevel + 1;
     const nextStr = strengthStat + 4;
     const nextAgi = agilityStat + 3;
@@ -134,11 +153,13 @@ export default function App() {
 
   // Audio Button Trigger
   const handleTriggerAudio = () => {
+    playThemeSfx(realmKey);
     showNotification(`${currentRealm.sfxText}`, currentRealm.sfxSub, 'graphic_eq');
   };
 
   // Light/Dark Toggle
   const handleToggleTheme = () => {
+    playClickSfx();
     setIsDark(prev => !prev);
   };
 
@@ -155,6 +176,8 @@ export default function App() {
       <Navbar
         currentRealm={currentRealm}
         isDark={isDark}
+        isPlaying={isPlaying}
+        isAudioActive={isAudioActive}
         onToggleTheme={handleToggleTheme}
         onTriggerAudio={handleTriggerAudio}
       />
@@ -188,6 +211,7 @@ export default function App() {
           onActionPrimary={handleActionPrimary}
           onActionSecondary={handleActionSecondary}
           onActionSpecial={handleActionSpecial}
+          onTriggerAudio={handleTriggerAudio}
         />
 
         {/* 2. Trajectory / Grand Line Voyage / Gates (Vertical Alternating Timeline) */}

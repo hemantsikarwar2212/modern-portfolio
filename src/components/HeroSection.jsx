@@ -4,7 +4,8 @@ export default function HeroSection({
   currentRealm, 
   onActionPrimary, 
   onActionSecondary, 
-  onActionSpecial 
+  onActionSpecial,
+  onTriggerAudio
 }) {
   return (
     <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 min-w-0">
@@ -128,16 +129,20 @@ export default function HeroSection({
         </div>
 
         {/* SFX Override Panel (4 cols) */}
-        <div className="lg:col-span-4 bg-surface-container border border-surface-container-high p-6 flex flex-col justify-between shadow-xl relative overflow-hidden">
+        <div 
+          onClick={onTriggerAudio}
+          className="lg:col-span-4 bg-surface-container border border-surface-container-high hover:border-secondary/60 p-6 flex flex-col justify-between shadow-xl relative overflow-hidden cursor-pointer group transition-all"
+          title="Click to trigger realm SFX"
+        >
           <div className="flex items-center justify-between">
-            <span className="typo-tags text-primary uppercase font-bold" id="sfx-panel-tag">
+            <span className="typo-tags text-primary uppercase font-bold group-hover:text-secondary transition-colors" id="sfx-panel-tag">
               {currentRealm.sfxTag}
             </span>
-            <span className="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+            <span className="w-2 h-2 rounded-full bg-primary group-hover:bg-secondary animate-ping"></span>
           </div>
 
           <div className="my-4">
-            <div className="font-display text-4xl font-black text-secondary leading-none uppercase tracking-tight" id="sfx-badge-text">
+            <div className="font-display text-4xl font-black text-secondary leading-none uppercase tracking-tight group-hover:scale-[1.02] transition-transform" id="sfx-badge-text">
               {currentRealm.sfxText}
             </div>
             <p className="typo-meta text-on-surface-variant uppercase mt-2" id="sfx-badge-sub">
@@ -147,7 +152,10 @@ export default function HeroSection({
 
           <div className="flex items-center justify-between pt-3 border-t border-surface-container-high/60 typo-meta text-outline">
             <span id="engine-telemetry-text">{currentRealm.engineTelemetry}</span>
-            <span className="text-secondary font-bold" id="fps-telemetry-text">{currentRealm.fpsTelemetry}</span>
+            <span className="text-secondary font-bold flex items-center gap-1" id="fps-telemetry-text">
+              <span className="material-symbols-outlined text-[13px]">volume_up</span>
+              {currentRealm.fpsTelemetry}
+            </span>
           </div>
         </div>
 

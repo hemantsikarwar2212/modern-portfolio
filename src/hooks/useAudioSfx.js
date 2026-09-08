@@ -2,6 +2,7 @@ import { useState, useRef, useCallback } from 'react';
 
 export function useAudioSfx() {
   const [isAudioActive, setIsAudioActive] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
   const audioCtxRef = useRef(null);
 
   const getAudioContext = useCallback(() => {
@@ -17,164 +18,315 @@ export function useAudioSfx() {
     return audioCtxRef.current;
   }, []);
 
-  const toggleAudio = useCallback(() => {
-    setIsAudioActive(prev => {
-      const next = !prev;
-      if (next) {
-        const ctx = getAudioContext();
-        if (ctx) {
-          // Play a brief activation blip
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(440, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15);
-          gain.gain.setValueAtTime(0.15, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.2);
-        }
-      }
-      return next;
-    });
-  }, [getAudioContext]);
-
+  // Sleek UI Click Blip
   const playClickSfx = useCallback(() => {
-    if (!isAudioActive) return;
     const ctx = getAudioContext();
     if (!ctx) return;
+    setIsAudioActive(true);
+
     try {
+      const t = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(1200, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(600, ctx.currentTime + 0.08);
-      gain.gain.setValueAtTime(0.1, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+      osc.frequency.setValueAtTime(1400, t);
+      osc.frequency.exponentialRampToValueAtTime(700, t + 0.05);
+      gain.gain.setValueAtTime(0.12, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
       osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.08);
+      osc.start(t);
+      osc.stop(t + 0.05);
     } catch (e) {
-      // Audio context handling
+      console.warn('Audio click failed', e);
     }
-  }, [isAudioActive, getAudioContext]);
+  }, [getAudioContext]);
 
-  const playThemeSfx = useCallback((themeKey) => {
-    if (!isAudioActive) return;
+  // Den Den Mushi "puru-puru-puru... gacha!"
+  const playDenDenMushi = useCallback(() => {
     const ctx = getAudioContext();
     if (!ctx) return;
+    setIsAudioActive(true);
+    setIsPlaying(true);
+
+    try {
+      const t = ctx.currentTime;
+      // 3 pairs of puru rings
+      [0, 0.22, 0.44].forEach((offset) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(780, t + offset);
+        osc.frequency.setValueAtTime(940, t + offset + 0.08);
+        gain.gain.setValueAtTime(0.2, t + offset);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + offset + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t + offset);
+        osc.stop(t + offset + 0.18);
+      });
+
+      // "Gacha" line connect click at end
+      setTimeout(() => {
+        try {
+          const now = ctx.currentTime;
+          const osc2 = ctx.createOscillator();
+          const gain2 = ctx.createGain();
+          osc2.type = 'square';
+          osc2.frequency.setValueAtTime(320, now);
+          osc2.frequency.setValueAtTime(120, now + 0.04);
+          gain2.gain.setValueAtTime(0.25, now);
+          gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc2.connect(gain2);
+          gain2.connect(ctx.destination);
+          osc2.start(now);
+          osc2.stop(now + 0.08);
+          setIsPlaying(false);
+        } catch (_) {
+          setIsPlaying(false);
+        }
+      }, 700);
+    } catch (e) {
+      setIsPlaying(false);
+    }
+  }, [getAudioContext]);
+
+  // Ascending Level Up / Victory Arpeggio
+  const playLevelUpSfx = useCallback(() => {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    setIsAudioActive(true);
+    setIsPlaying(true);
+
+    try {
+      const t = ctx.currentTime;
+      // C5, E5, G5, C6 triumph
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, idx) => {
+        const time = t + idx * 0.09;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = idx === 3 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.2, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + (idx === 3 ? 0.45 : 0.15));
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(time);
+        osc.stop(time + (idx === 3 ? 0.45 : 0.15));
+      });
+      setTimeout(() => setIsPlaying(false), 600);
+    } catch (e) {
+      setIsPlaying(false);
+    }
+  }, [getAudioContext]);
+
+  // Signature Realm Anime Sound Effects
+  const playThemeSfx = useCallback((themeKey) => {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    setIsAudioActive(true);
+    setIsPlaying(true);
 
     const t = ctx.currentTime;
     try {
       if (themeKey === 'luffy') {
-        // Drums of Liberation: "DOOM... DUT-DA-DA!"
-        const beats = [0, 0.18, 0.28];
-        beats.forEach((timeOffset, i) => {
+        // Gear 5 Drums of Liberation: "DOOM... DUT-DA-DA... DOOM!" + cartoon boing
+        const drumBeats = [
+          { time: 0, freq: 95, dur: 0.22, vol: 0.35 },
+          { time: 0.22, freq: 130, dur: 0.12, vol: 0.28 },
+          { time: 0.34, freq: 160, dur: 0.14, vol: 0.3 },
+          { time: 0.52, freq: 85, dur: 0.35, vol: 0.4 }
+        ];
+
+        drumBeats.forEach(b => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'triangle';
-          const freq = i === 0 ? 110 : (i === 1 ? 140 : 180);
-          osc.frequency.setValueAtTime(freq, t + timeOffset);
-          osc.frequency.exponentialRampToValueAtTime(40, t + timeOffset + 0.18);
-          gain.gain.setValueAtTime(0.3, t + timeOffset);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + timeOffset + 0.2);
+          osc.frequency.setValueAtTime(b.freq, t + b.time);
+          osc.frequency.exponentialRampToValueAtTime(35, t + b.time + b.dur);
+          gain.gain.setValueAtTime(b.vol, t + b.time);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + b.time + b.dur);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(t + timeOffset);
-          osc.stop(t + timeOffset + 0.22);
+          osc.start(t + b.time);
+          osc.stop(t + b.time + b.dur);
         });
-      } else if (themeKey === 'ichigo') {
-        // Hollow Reiatsu: low dark drone + sharp sword slash
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(90, t);
-        osc.frequency.linearRampToValueAtTime(60, t + 0.4);
-        gain.gain.setValueAtTime(0.2, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(t);
-        osc.stop(t + 0.45);
 
-        // High slash sweep
-        const slashOsc = ctx.createOscillator();
-        const slashGain = ctx.createGain();
-        slashOsc.type = 'triangle';
-        slashOsc.frequency.setValueAtTime(1800, t + 0.05);
-        slashOsc.frequency.exponentialRampToValueAtTime(300, t + 0.3);
-        slashGain.gain.setValueAtTime(0.15, t + 0.05);
-        slashGain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
-        slashOsc.connect(slashGain);
-        slashGain.connect(ctx.destination);
-        slashOsc.start(t + 0.05);
-        slashOsc.stop(t + 0.35);
-      } else if (themeKey === 'naruto') {
-        // Senjutsu Chakra / Rasenshuriken: oscillating whistle
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(600, t);
-        osc.frequency.exponentialRampToValueAtTime(1400, t + 0.25);
-        osc.frequency.exponentialRampToValueAtTime(800, t + 0.45);
-        gain.gain.setValueAtTime(0.15, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(t);
-        osc.stop(t + 0.5);
-      } else if (themeKey === 'jinwoo') {
-        // Shadow Monarch: "Arise" deep cathedral chime & eerie harmonic
-        const bassOsc = ctx.createOscillator();
-        const bassGain = ctx.createGain();
-        bassOsc.type = 'sine';
-        bassOsc.frequency.setValueAtTime(80, t);
-        bassOsc.frequency.exponentialRampToValueAtTime(45, t + 0.6);
-        bassGain.gain.setValueAtTime(0.25, t);
-        bassGain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
-        bassOsc.connect(bassGain);
-        bassGain.connect(ctx.destination);
-        bassOsc.start(t);
-        bassOsc.stop(t + 0.65);
+        // Joyboy rubbery cartoon boing
+        const boingOsc = ctx.createOscillator();
+        const boingGain = ctx.createGain();
+        boingOsc.type = 'sine';
+        boingOsc.frequency.setValueAtTime(320, t + 0.55);
+        boingOsc.frequency.exponentialRampToValueAtTime(840, t + 0.72);
+        boingOsc.frequency.exponentialRampToValueAtTime(420, t + 0.9);
+        boingGain.gain.setValueAtTime(0.25, t + 0.55);
+        boingGain.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
+        boingOsc.connect(boingGain);
+        boingGain.connect(ctx.destination);
+        boingOsc.start(t + 0.55);
+        boingOsc.stop(t + 0.95);
 
-        // System chime
-        const chime = ctx.createOscillator();
-        const chimeGain = ctx.createGain();
-        chime.type = 'triangle';
-        chime.frequency.setValueAtTime(880, t + 0.08);
-        chime.frequency.setValueAtTime(1320, t + 0.22);
-        chimeGain.gain.setValueAtTime(0.18, t + 0.08);
-        chimeGain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
-        chime.connect(chimeGain);
-        chimeGain.connect(ctx.destination);
-        chime.start(t + 0.08);
-        chime.stop(t + 0.5);
+        setTimeout(() => setIsPlaying(false), 1000);
+
       } else if (themeKey === 'goku') {
-        // Ultra Instinct: high crystal bell and cosmic ki shimmer
-        const bell = ctx.createOscillator();
-        const bellGain = ctx.createGain();
-        bell.type = 'sine';
-        bell.frequency.setValueAtTime(1760, t);
-        bell.frequency.exponentialRampToValueAtTime(1046, t + 0.5);
-        bellGain.gain.setValueAtTime(0.22, t);
-        bellGain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
-        bell.connect(bellGain);
-        bellGain.connect(ctx.destination);
-        bell.start(t);
-        bell.stop(t + 0.55);
+        // Super Saiyan / UI: Instant transmission chirp + heavy ki surge
+        const chirp = ctx.createOscillator();
+        const chirpGain = ctx.createGain();
+        chirp.type = 'sawtooth';
+        chirp.frequency.setValueAtTime(300, t);
+        chirp.frequency.exponentialRampToValueAtTime(3200, t + 0.12);
+        chirp.frequency.setValueAtTime(1400, t + 0.13);
+        chirpGain.gain.setValueAtTime(0.28, t);
+        chirpGain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+        chirp.connect(chirpGain);
+        chirpGain.connect(ctx.destination);
+        chirp.start(t);
+        chirp.stop(t + 0.28);
+
+        // Ki explosion roar
+        const kiOsc = ctx.createOscillator();
+        const kiGain = ctx.createGain();
+        kiOsc.type = 'sawtooth';
+        kiOsc.frequency.setValueAtTime(110, t + 0.08);
+        kiOsc.frequency.linearRampToValueAtTime(220, t + 0.35);
+        kiOsc.frequency.exponentialRampToValueAtTime(55, t + 0.75);
+        kiGain.gain.setValueAtTime(0.22, t + 0.08);
+        kiGain.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
+        kiOsc.connect(kiGain);
+        kiGain.connect(ctx.destination);
+        kiOsc.start(t + 0.08);
+        kiOsc.stop(t + 0.8);
+
+        setTimeout(() => setIsPlaying(false), 850);
+
+      } else if (themeKey === 'jinwoo') {
+        // Shadow Monarch: "일어나라 (ARISE)" Deep abyss sub-bass + dungeon chime
+        const sub = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(75, t);
+        sub.frequency.exponentialRampToValueAtTime(38, t + 0.8);
+        subGain.gain.setValueAtTime(0.38, t);
+        subGain.gain.exponentialRampToValueAtTime(0.001, t + 0.85);
+        sub.connect(subGain);
+        subGain.connect(ctx.destination);
+        sub.start(t);
+        sub.stop(t + 0.85);
+
+        // System notification crystal chime (E-chime)
+        const chime1 = ctx.createOscillator();
+        const chimeGain1 = ctx.createGain();
+        chime1.type = 'triangle';
+        chime1.frequency.setValueAtTime(659.25, t + 0.1); // E5
+        chime1.frequency.setValueAtTime(987.77, t + 0.25); // B5
+        chimeGain1.gain.setValueAtTime(0.25, t + 0.1);
+        chimeGain1.gain.exponentialRampToValueAtTime(0.001, t + 0.7);
+        chime1.connect(chimeGain1);
+        chimeGain1.connect(ctx.destination);
+        chime1.start(t + 0.1);
+        chime1.stop(t + 0.7);
+
+        setTimeout(() => setIsPlaying(false), 900);
+
+      } else if (themeKey === 'ichigo') {
+        // Bankai / Getsuga Tensho: Blade metallic slash + dark hollow reiatsu
+        const slash = ctx.createOscillator();
+        const slashGain = ctx.createGain();
+        slash.type = 'triangle';
+        slash.frequency.setValueAtTime(2600, t);
+        slash.frequency.exponentialRampToValueAtTime(220, t + 0.22);
+        slashGain.gain.setValueAtTime(0.25, t);
+        slashGain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+        slash.connect(slashGain);
+        slashGain.connect(ctx.destination);
+        slash.start(t);
+        slash.stop(t + 0.25);
+
+        // Hollow reiatsu roar
+        const hollow = ctx.createOscillator();
+        const hollowGain = ctx.createGain();
+        hollow.type = 'sawtooth';
+        hollow.frequency.setValueAtTime(120, t + 0.05);
+        hollow.frequency.linearRampToValueAtTime(65, t + 0.55);
+        hollowGain.gain.setValueAtTime(0.22, t + 0.05);
+        hollowGain.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+        hollow.connect(hollowGain);
+        hollowGain.connect(ctx.destination);
+        hollow.start(t + 0.05);
+        hollow.stop(t + 0.6);
+
+        setTimeout(() => setIsPlaying(false), 700);
+
+      } else if (themeKey === 'naruto') {
+        // Rasenshuriken wind chakra vortex + clone poof
+        const vortex = ctx.createOscillator();
+        const vortexGain = ctx.createGain();
+        vortex.type = 'sine';
+        vortex.frequency.setValueAtTime(450, t);
+        vortex.frequency.exponentialRampToValueAtTime(1450, t + 0.2);
+        vortex.frequency.exponentialRampToValueAtTime(700, t + 0.4);
+        vortexGain.gain.setValueAtTime(0.24, t);
+        vortexGain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+        vortex.connect(vortexGain);
+        vortexGain.connect(ctx.destination);
+        vortex.start(t);
+        vortex.stop(t + 0.45);
+
+        // Nine tails bass thump
+        const thump = ctx.createOscillator();
+        const thumpGain = ctx.createGain();
+        thump.type = 'triangle';
+        thump.frequency.setValueAtTime(160, t + 0.15);
+        thump.frequency.exponentialRampToValueAtTime(40, t + 0.5);
+        thumpGain.gain.setValueAtTime(0.28, t + 0.15);
+        thumpGain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+        thump.connect(thumpGain);
+        thumpGain.connect(ctx.destination);
+        thump.start(t + 0.15);
+        thump.stop(t + 0.55);
+
+        setTimeout(() => setIsPlaying(false), 650);
       }
     } catch (e) {
-      // Audio fallback safe
+      console.warn('Audio theme sfx failed', e);
+      setIsPlaying(false);
     }
-  }, [isAudioActive, getAudioContext]);
+  }, [getAudioContext]);
+
+  // Primary Burst Attack SFX
+  const playPrimaryActionSfx = useCallback((realmKey) => {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    setIsAudioActive(true);
+    setIsPlaying(true);
+
+    const t = ctx.currentTime;
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(400, t);
+      osc.frequency.exponentialRampToValueAtTime(60, t + 0.35);
+      gain.gain.setValueAtTime(0.3, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.4);
+      setTimeout(() => setIsPlaying(false), 450);
+    } catch (_) {
+      setIsPlaying(false);
+    }
+  }, [getAudioContext]);
 
   return {
     isAudioActive,
-    toggleAudio,
+    isPlaying,
     playClickSfx,
-    playThemeSfx
+    playThemeSfx,
+    playDenDenMushi,
+    playLevelUpSfx,
+    playPrimaryActionSfx
   };
 }

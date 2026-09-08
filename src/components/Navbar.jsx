@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function Navbar({ currentRealm, isDark, onToggleTheme, onTriggerAudio }) {
+export default function Navbar({ currentRealm, isDark, isPlaying, isAudioActive, onToggleTheme, onTriggerAudio }) {
   return (
     <header className="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl border-b border-surface-container-high/60 shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
       <div className="h-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
@@ -56,11 +56,14 @@ export default function Navbar({ currentRealm, isDark, onToggleTheme, onTriggerA
           {/* Liberation FX Audio Pill */}
           <button 
             onClick={onTriggerAudio}
-            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 text-primary typo-tags transition-all cursor-pointer" 
+            className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high border ${isPlaying ? 'border-secondary text-secondary shadow-[0_0_12px_var(--theme-glow)]' : isAudioActive ? 'border-primary/60 text-primary' : 'border-outline-variant/30 text-primary'} typo-tags transition-all cursor-pointer`} 
             id="audio-fx-btn"
+            title="Click to play anime realm SFX"
             type="button"
           >
-            <span className="material-symbols-outlined text-[15px]" id="audio-btn-icon">graphic_eq</span>
+            <span className={`material-symbols-outlined text-[15px] ${isPlaying ? 'animate-pulse text-secondary' : ''}`} id="audio-btn-icon">
+              {isPlaying ? 'volume_up' : 'graphic_eq'}
+            </span>
             <span id="audio-btn-label">{currentRealm.audioLabel}</span>
           </button>
 
