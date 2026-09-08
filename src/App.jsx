@@ -1,117 +1,225 @@
-import React, { useState, useEffect } from 'react';
-import { ANIME_THEMES } from './data/animeThemes';
-import { useAudioSfx } from './hooks/useAudioSfx';
+import React, { useState, useEffect, useCallback } from 'react';
+import { REALM_DATA } from './data/realmData';
 import BackgroundShader from './components/BackgroundShader';
-import CustomCursor from './components/CustomCursor';
-import Header from './components/Header';
-import TelemetryBar from './components/TelemetryBar';
+import SystemBanner from './components/SystemBanner';
+import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import BentoMetrics from './components/BentoMetrics';
 import TrajectorySection from './components/TrajectorySection';
-import ProjectVaultSection from './components/ProjectVaultSection';
-import CombatMatrixSection from './components/CombatMatrixSection';
-import RealmSelectorDock from './components/RealmSelectorDock';
-import DispatchTerminalSection from './components/DispatchTerminalSection';
+import RealmSelector from './components/RealmSelector';
+import MasteryMarquee from './components/MasteryMarquee';
+import TechStackCloud from './components/TechStackCloud';
+import TransmitterTerminal from './components/TransmitterTerminal';
 import Footer from './components/Footer';
 
 export default function App() {
-  const [themeKey, setThemeKey] = useState('luffy');
-  const currentTheme = ANIME_THEMES[themeKey] || ANIME_THEMES.luffy;
+  const [realmKey, setRealmKey] = useState('luffy');
+  const [isDark, setIsDark] = useState(true);
+  const [hunterLevel, setHunterLevel] = useState(149);
+  const [strengthStat, setStrengthStat] = useState(320);
+  const [agilityStat, setAgilityStat] = useState(312);
 
-  const { isAudioActive, toggleAudio, playClickSfx, playThemeSfx } = useAudioSfx();
+  const [notification, setNotification] = useState({
+    visible: false,
+    title: '',
+    desc: '',
+    icon: 'notifications_active'
+  });
 
-  // Sync data-theme attribute on <html> element for seamless CSS variable morphing
+  const currentRealm = REALM_DATA[realmKey] || REALM_DATA.luffy;
+
+  // Flash System Notification
+  const showNotification = useCallback((title, desc, icon = 'notifications_active') => {
+    setNotification({
+      visible: true,
+      title,
+      desc,
+      icon
+    });
+    setTimeout(() => {
+      setNotification(prev => ({ ...prev, visible: false }));
+    }, 2400);
+  }, []);
+
+  // Update CSS Variables when realm or theme changes
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', themeKey);
-  }, [themeKey]);
+    const root = document.documentElement;
+    const colors = currentRealm.colors;
 
-  const handleSelectTheme = (newKey) => {
-    if (newKey !== themeKey) {
-      setThemeKey(newKey);
-      playThemeSfx(newKey);
+    root.style.setProperty('--theme-primary', colors.primary);
+    root.style.setProperty('--theme-secondary', colors.secondary);
+    root.style.setProperty('--theme-tertiary', colors.tertiary);
+    root.style.setProperty('--theme-glow', colors.glow);
+    root.style.setProperty('--theme-primary-container', colors.primaryContainer);
+
+    if (isDark) {
+      root.classList.add('dark');
+      root.style.setProperty('--bg-surface', colors.surface);
+      root.style.setProperty('--bg-surface-lowest', colors.surfaceLowest);
+      root.style.setProperty('--bg-surface-low', colors.surfaceLow);
+      root.style.setProperty('--bg-surface-container', colors.surfaceContainer);
+      root.style.setProperty('--bg-surface-high', colors.surfaceHigh);
+      root.style.setProperty('--text-on-surface', '#dee2f5');
+      root.style.setProperty('--text-on-surface-variant', '#d7c0d4');
+    } else {
+      root.classList.remove('dark');
+      root.style.setProperty('--bg-surface', '#f4f6fa');
+      root.style.setProperty('--bg-surface-lowest', '#ffffff');
+      root.style.setProperty('--bg-surface-low', '#eaedf4');
+      root.style.setProperty('--bg-surface-container', '#dfe4f0');
+      root.style.setProperty('--bg-surface-high', '#cfd6e6');
+      root.style.setProperty('--text-on-surface', '#0f172a');
+      root.style.setProperty('--text-on-surface-variant', '#475569');
+    }
+  }, [currentRealm, isDark]);
+
+  // Activate Realm
+  const handleSelectRealm = (key) => {
+    if (key === realmKey) return;
+    setRealmKey(key);
+    const data = REALM_DATA[key];
+    if (data) {
+      showNotification(`REALM ENGAGED: ${data.heroTitleHighlight}`, `${data.sfxText} // Protocol Re-calibrated.`);
     }
   };
 
+  // Primary Action Button Trigger
+  const handleActionPrimary = () => {
+    if (realmKey === 'jinwoo') {
+      showNotification('S-RANK GATE BREACHED!', 'Entering Demon Castle Floor 100 with Shadow Commanders.', 'door_sliding');
+    } else if (realmKey === 'goku') {
+      showNotification('INSTANT TRANSMISSION!', 'Teleported to Beerus Sacred World. Ki level overflowing.', 'flare');
+    } else if (realmKey === 'ichigo') {
+      showNotification('SENKAIMON PASSAGE UNLOCKED!', 'Passing through the Precipice World toward Seireitei.', 'swords');
+    } else if (realmKey === 'naruto') {
+      showNotification('LEAF VILLAGE TOAD SUMMON!', 'Gamabunta summoned! Flying Thunder God seal engaged.', 'terrain');
+    } else {
+      showNotification('THOUSAND SUNNY COUPE DE BURST!', 'Sailing 1 km through the sky toward Laugh Tale!', 'sailing');
+    }
+  };
+
+  // Secondary Action Button Trigger
+  const handleActionSecondary = () => {
+    if (realmKey === 'jinwoo') {
+      showNotification('SHADOW SUMMON: 일어나라 (ARISE)', '130,000 Shadow Soldiers extracted from the darkness!', 'groups');
+    } else if (realmKey === 'goku') {
+      showNotification('TELEPATHIC KI SIGNAL', 'Sacred Kai received transmission across galaxies.', 'psychology');
+    } else if (realmKey === 'ichigo') {
+      showNotification('GETSUGA TENSHO!', 'Jet-black blade aura unleashed. Piercing spiritual armor.', 'cyclone');
+    } else if (realmKey === 'naruto') {
+      showNotification('SAGE MODE SENJUTSU BALANCE', 'Natural energy stabilized. Toad Sage eyelids glowing orange.', 'spa');
+    } else {
+      showNotification('DEN DEN MUSHI ACTIVATED', 'Puru-puru-puru... Gacha! Line connected to Heart Pirates.', 'ring_volume');
+    }
+  };
+
+  // Special Action Trigger (Level up / Ki Charge)
+  const handleActionSpecial = () => {
+    const nextLvl = hunterLevel + 1;
+    const nextStr = strengthStat + 4;
+    const nextAgi = agilityStat + 3;
+    setHunterLevel(nextLvl);
+    setStrengthStat(nextStr);
+    setAgilityStat(nextAgi);
+
+    if (realmKey === 'jinwoo') {
+      showNotification(`LEVEL UP COMPLETED! [LVL ${nextLvl}]`, `Strength boosted to ${nextStr}. Agility boosted to ${nextAgi}.`, 'upgrade');
+    } else if (realmKey === 'goku') {
+      showNotification('GOD KI PULSE CHARGED!', 'Kamehameha energy focused to maximum density 100%.', 'bolt');
+    } else if (realmKey === 'ichigo') {
+      showNotification('HOLLOW MASK RUPTURED!', 'Reiatsu multiplied by 10x with crimson horn manifestation.', 'whatshot');
+    } else if (realmKey === 'naruto') {
+      showNotification('RASENSHURIKEN READY!', 'Wind chakra vortex spinning with cellular precision.', 'cyclone');
+    }
+  };
+
+  // Audio Button Trigger
+  const handleTriggerAudio = () => {
+    showNotification(`${currentRealm.sfxText}`, currentRealm.sfxSub, 'graphic_eq');
+  };
+
+  // Light/Dark Toggle
+  const handleToggleTheme = () => {
+    setIsDark(prev => !prev);
+  };
+
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--on-surface)] relative overflow-x-hidden selection:bg-[var(--primary)] selection:text-[var(--on-primary)]">
+    <div className="bg-surface text-on-surface antialiased selection:bg-secondary selection:text-on-secondary transition-colors duration-500 relative min-h-screen">
       
-      {/* Custom Tactical Cursor (Desktop) */}
-      <CustomCursor theme={themeKey} />
+      {/* Background WebGL Shader */}
+      <BackgroundShader />
 
-      {/* WebGL Ambient Background Shader */}
-      <BackgroundShader theme={themeKey} />
+      {/* Floating System Pop-Up Banner */}
+      <SystemBanner notification={notification} />
 
-      {/* Speedline Texture Layer */}
-      <div className="fixed inset-0 pointer-events-none z-0 opacity-20 speedline-grid" aria-hidden="true" />
-
-      {/* Fixed HUD Navigation Header */}
-      <Header
-        currentTheme={currentTheme}
-        onSelectTheme={handleSelectTheme}
-        isAudioActive={isAudioActive}
-        onToggleAudio={toggleAudio}
-        playClick={playClickSfx}
+      {/* Fixed Top Modern Clean Navbar */}
+      <Navbar
+        currentRealm={currentRealm}
+        isDark={isDark}
+        onToggleTheme={handleToggleTheme}
+        onTriggerAudio={handleTriggerAudio}
       />
 
-      {/* Top Status & Telemetry Bar */}
-      <TelemetryBar
-        currentTheme={currentTheme}
-        onSelectTheme={handleSelectTheme}
-        playClick={playClickSfx}
-      />
-
-      {/* Main Portfolio Sections */}
-      <main className="w-full relative z-10">
+      {/* Main Content Area */}
+      <main className="w-full pt-16 bg-surface/75 min-h-screen relative overflow-x-hidden">
         
+        {/* Atmospheric Ambient Aura */}
+        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+          <div 
+            className="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full blur-[140px] transition-colors duration-700 opacity-20"
+            style={{ backgroundColor: currentRealm.colors.primary }}
+            id="aura-1"
+          />
+          <div 
+            className="absolute top-1/3 -right-40 w-[650px] h-[650px] rounded-full blur-[160px] transition-colors duration-700 opacity-20"
+            style={{ backgroundColor: currentRealm.colors.secondary }}
+            id="aura-2"
+          />
+          <div 
+            className="absolute bottom-10 left-1/3 w-[550px] h-[550px] rounded-full blur-[140px] transition-colors duration-700 opacity-20"
+            style={{ backgroundColor: currentRealm.colors.tertiary }}
+            id="aura-3"
+          />
+          <div className="absolute inset-0 opacity-[0.025] bg-[radial-gradient(#faabff_1px,transparent_1px)] [background-size:24px_24px]" />
+        </div>
+
         {/* 1. Hero Section */}
         <HeroSection
-          currentTheme={currentTheme}
-          playClick={playClickSfx}
-          playThemeSfx={playThemeSfx}
+          currentRealm={currentRealm}
+          onActionPrimary={handleActionPrimary}
+          onActionSecondary={handleActionSecondary}
+          onActionSpecial={handleActionSpecial}
         />
 
-        {/* 2. Bento Metrics Bar */}
-        <BentoMetrics
-          currentTheme={currentTheme}
-        />
-
-        {/* 3. Trajectory / Timeline Journey */}
+        {/* 2. Trajectory / Grand Line Voyage / Gates (Vertical Alternating Timeline) */}
         <TrajectorySection
-          currentTheme={currentTheme}
-          playClick={playClickSfx}
+          currentRealm={currentRealm}
         />
 
-        {/* 4. Flagship Projects Vault */}
-        <ProjectVaultSection
-          currentTheme={currentTheme}
-          playClick={playClickSfx}
+        {/* 3. Combat Realm Selector (5 Buttons) */}
+        <RealmSelector
+          currentRealmKey={realmKey}
+          onSelectRealm={handleSelectRealm}
         />
 
-        {/* 5. Combat Tech Stack Matrix */}
-        <CombatMatrixSection
-          currentTheme={currentTheme}
+        {/* 4. Mastery Marquee (Infinite Revolving Track) */}
+        <MasteryMarquee
+          currentRealm={currentRealm}
         />
 
-        {/* 6. Combat Realm Protocol Dock (5-Warrior Switcher) */}
-        <RealmSelectorDock
-          currentTheme={currentTheme}
-          onSelectTheme={handleSelectTheme}
-          playClick={playClickSfx}
-          playThemeSfx={playThemeSfx}
-        />
+        {/* 5. Tech Stack Cloud */}
+        <TechStackCloud />
 
-        {/* 7. Dispatch Terminal (Interactive Contact Form) */}
-        <DispatchTerminalSection
-          currentTheme={currentTheme}
-          playClick={playClickSfx}
+        {/* 6. Golden Transmitter Terminal [Collaborations] */}
+        <TransmitterTerminal
+          currentRealm={currentRealm}
+          onSubmitSuccess={showNotification}
         />
 
       </main>
 
-      {/* Tactical HUD Footer */}
+      {/* Modern Clean Comprehensive Footer */}
       <Footer
-        currentTheme={currentTheme}
-        playClick={playClickSfx}
+        currentRealm={currentRealm}
       />
 
     </div>

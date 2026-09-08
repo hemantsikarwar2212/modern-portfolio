@@ -1,18 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" class="dark" data-theme="luffy">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ZEREFF // 5-REALM ANIME INTERACTIVE PORTFOLIO</title>
-    <meta name="description" content="Principal Motion & 3D Interactive Director Portfolio. 5-in-1 switchable anime combat realms featuring Gear 5 Sun God Nika, Bankai Hollowification, Sage Mode Senjutsu, Shadow Monarch Arise, and Ultra Instinct." />
+    <title>ZereFF // Multi-Realm Warrior Portfolio</title>
     
-    <!-- Preconnect & Google Fonts: Anybody + JetBrains Mono -->
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet" />
+    
+    <!-- Tailwind CSS with Custom Config matching Reference UI -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "var(--bg-surface, #0e1320)",
+              "surface-container-lowest": "var(--bg-surface-lowest, #090e1b)",
+              "surface-container-low": "var(--bg-surface-low, #161b29)",
+              "surface-container": "var(--bg-surface-container, #1a1f2d)",
+              "surface-container-high": "var(--bg-surface-high, #252a38)",
+              "surface-container-highest": "#303443",
+              "primary": "var(--theme-primary, #faabff)",
+              "primary-container": "var(--theme-primary-container, #e446ff)",
+              "on-primary": "#570066",
+              "secondary": "var(--theme-secondary, #eec12a)",
+              "secondary-container": "#d0a600",
+              "on-secondary": "#3d2f00",
+              "tertiary": "var(--theme-tertiary, #7ad0ff)",
+              "outline": "#9f8a9e",
+              "outline-variant": "#524152",
+              "on-surface": "#dee2f5",
+              "on-surface-variant": "#d7c0d4"
+            },
+            fontFamily: {
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace', 'sans-serif'],
+              display: ['Anybody', 'sans-serif'],
+              body: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace', 'sans-serif']
+            }
+          }
+        }
+      };
+    </script>
   </head>
-  <body>
+  <body class="bg-surface text-on-surface antialiased selection:bg-secondary selection:text-on-secondary transition-colors duration-500 relative">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

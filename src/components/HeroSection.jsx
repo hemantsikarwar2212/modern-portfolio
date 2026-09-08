@@ -1,162 +1,156 @@
 import React from 'react';
 
-export default function HeroSection({ currentTheme, playClick, playThemeSfx }) {
-  const handleTriggerSfx = () => {
-    playClick();
-    playThemeSfx(currentTheme.key);
-  };
-
+export default function HeroSection({ 
+  currentRealm, 
+  onActionPrimary, 
+  onActionSecondary, 
+  onActionSpecial 
+}) {
   return (
-    <section className="relative z-10 w-full py-12 md:py-16">
-      <div className="max-w-hud">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Hero Column (7 Cols) */}
-          <div className="lg:col-span-7 flex flex-col items-start gap-4">
-            
-            {/* Top Threat / Character Badge */}
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
-              <span className="px-2 py-1 bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/40 font-bold uppercase tracking-widest">
-                {currentTheme.titleBadge}
-              </span>
-              <span className="px-2 py-1 bg-[var(--surface-container-high)] text-[var(--on-surface-variant)] uppercase tracking-wide">
-                PRINCIPAL MOTION // 3D DIRECTOR
-              </span>
-            </div>
-
-            {/* Main Headline with Variable Typography */}
-            <div className="w-full">
-              <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.08] text-[var(--on-surface)] drop-shadow-md m-0">
-                {currentTheme.heroTitle}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--tertiary)] ml-1">
-                  {currentTheme.heroTitleHighlight}
-                </span>
-                <span className="block text-2xl sm:text-3xl text-[var(--primary)] font-bold mt-1">
-                  {currentTheme.heroSubTitle}
-                </span>
-              </h1>
-            </div>
-
-            {/* Subtitle / Bio */}
-            <p className="text-base text-[var(--on-surface-variant)] max-w-2xl leading-relaxed m-0 font-mono">
-              {currentTheme.bio}
-            </p>
-
-            {/* Manga SFX & Audio Visualizer Interactive Box */}
-            <div 
-              onClick={handleTriggerSfx}
-              className="w-full bg-[var(--surface-container-low)] border border-[var(--outline)] p-4 shadow-lg cursor-pointer hover:border-[var(--primary)] transition-all group"
-              title="Click to trigger authentic anime sound effect!"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[var(--primary)] text-lg group-hover:scale-110 transition-transform">
-                    graphic_eq
-                  </span>
-                  <span className="text-[var(--primary)] font-mono font-bold text-xs uppercase tracking-wider">
-                    {currentTheme.sfxTag}
-                  </span>
-                </div>
-                <span className="text-[var(--on-surface-variant)] text-[10px] font-mono uppercase tracking-widest">
-                  [ CLICK PANEL FOR SFX RESONANCE ]
-                </span>
-              </div>
-
-              {/* Dynamic Soundwave Equalizer Bars */}
-              <div className="flex items-end gap-1.5 h-9 w-full">
-                {[12, 28, 20, 36, 16, 32, 24, 38, 14, 30, 22, 34, 18, 28, 36, 20, 32, 26, 38, 16, 28].map((h, i) => (
-                  <div
-                    key={i}
-                    className="flex-1 bg-[var(--primary)] transition-all duration-300"
-                    style={{
-                      height: `${h}px`,
-                      backgroundColor: i % 3 === 0 ? 'var(--primary)' : i % 3 === 1 ? 'var(--secondary)' : 'var(--tertiary)',
-                      animation: `pulseGlow ${0.3 + (i % 5) * 0.15}s ease-in-out infinite alternate`
-                    }}
-                  />
-                ))}
-              </div>
-
-              {/* Manga SFX Big Punchline */}
-              <div className="mt-3 flex items-baseline justify-between border-t border-[var(--outline-variant)] pt-2">
-                <span className="font-display font-black text-xl text-[var(--secondary)] uppercase tracking-tight">
-                  {currentTheme.sfxTitle}
-                </span>
-                <span className="text-[10px] font-mono text-[var(--on-surface-variant)] uppercase tracking-wider">
-                  {currentTheme.sfxSub}
-                </span>
-              </div>
-            </div>
-
-            {/* CTA Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2 w-full">
-              <a 
-                href="#trajectory" 
-                onClick={handleTriggerSfx}
-                className="btn-primary"
-              >
-                <span>DEPLOY SAGA TRAJECTORY ⚡</span>
-              </a>
-
-              <a 
-                href="#dispatch" 
-                onClick={playClick}
-                className="btn-secondary"
-              >
-                <span className="material-symbols-outlined text-[18px] text-[var(--primary)]">
-                  send_time_extension
-                </span>
-                <span>DISPATCH TERMINAL</span>
-              </a>
-            </div>
-
-          </div>
-
-          {/* Right Hero Column: Character Emblem Card & Stats (5 Cols) */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center">
-            <div className="w-full max-w-md bg-[var(--surface-container-low)] border border-[var(--outline)] p-5 shadow-2xl relative corner-ticks">
-              
-              {/* Header inside card */}
-              <div className="flex items-center justify-between pb-3 border-b border-[var(--outline-variant)] mb-4">
-                <span className="text-[var(--primary)] font-bold text-xs uppercase tracking-widest flex items-center gap-1.5">
-                  <span className="w-2 h-2 bg-[var(--primary)] animate-ping"></span>
-                  WARRIOR PROFILE SYNC
-                </span>
-                <span className="text-[10px] font-mono text-[var(--on-surface-variant)] uppercase">
-                  ACTIVE DEPLOYMENT
-                </span>
-              </div>
-
-              {/* Emblem Art Frame */}
-              <div className="w-full aspect-square bg-[var(--surface-container-lowest,#080d1a)] border border-[var(--outline)] flex items-center justify-center p-6 relative overflow-hidden group">
-                <img 
-                  src={currentTheme.emblem} 
-                  alt={currentTheme.name}
-                  className="w-full h-full object-contain filter drop-shadow-[0_0_25px_var(--hud-glow)] group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute bottom-3 left-3 px-2 py-1 bg-[var(--surface)]/90 text-[10px] text-[var(--secondary)] border border-[var(--secondary)]/40 font-mono font-bold uppercase">
-                  {currentTheme.emblemBadge}
-                </div>
-              </div>
-
-              {/* 4 Micro Stats Bento inside Card */}
-              <div className="grid grid-cols-2 gap-2 mt-4 text-[11px] font-mono">
-                {currentTheme.heroStats.map((stat, idx) => (
-                  <div key={idx} className="bg-[var(--surface-container)] p-2.5 border border-[var(--outline-variant)]">
-                    <span className="text-[var(--on-surface-variant)] block text-[9px] uppercase tracking-wider">
-                      {stat.label}
-                    </span>
-                    <span className="text-[var(--on-surface)] font-bold text-xs">
-                      {stat.val}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-            </div>
-          </div>
-
+    <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 min-w-0">
+      
+      {/* Top Telemetry Strip */}
+      <div className="flex flex-wrap items-center gap-2.5 mb-6">
+        <div 
+          className="flex items-center gap-1.5 px-3 py-1 bg-surface-container-high text-secondary border border-secondary/30 typo-meta uppercase" 
+          id="hero-telemetry-pill"
+        >
+          <span className="w-2 h-2 rounded-full bg-secondary animate-ping" id="hero-pill-dot"></span>
+          <span id="hero-pill-text">{currentRealm.heroPill}</span>
         </div>
+
+        <div className="flex items-center gap-1.5 px-3 py-1 bg-surface-container text-on-surface-variant typo-meta uppercase">
+          <span className="material-symbols-outlined text-[15px] text-primary" id="hero-freq-icon">
+            sensors
+          </span>
+          <span id="hero-freq-text">{currentRealm.heroFreq}</span>
+        </div>
+
+        <div className="ml-auto hidden md:flex items-center gap-2 typo-meta text-outline">
+          <span id="hero-pose-text">{currentRealm.heroPose}</span>
+          <span className="text-tertiary font-bold" id="hero-coords-text">
+            {currentRealm.heroCoords}
+          </span>
+        </div>
+      </div>
+
+      {/* Hero Header */}
+      <div className="mb-8">
+        <div 
+          className="inline-flex items-center gap-2 bg-primary/10 px-3 py-1 border border-primary/30 mb-3" 
+          id="hero-badge-box"
+        >
+          <span className="typo-tags text-primary uppercase font-bold tracking-wider" id="hero-model-tag">
+            {currentRealm.heroModel}
+          </span>
+        </div>
+
+        <h1 className="typo-hero-title uppercase text-on-surface text-balance drop-shadow-md m-0" id="hero-full-title">
+          {currentRealm.heroTitlePrefix}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary via-primary to-tertiary" id="hero-liberation-text">
+            {currentRealm.heroTitleHighlight}
+          </span>
+        </h1>
+
+        <p className="typo-hero-sub text-on-surface-variant max-w-3xl mt-4 m-0" id="hero-bio-desc">
+          {currentRealm.heroBio}
+        </p>
+      </div>
+
+      {/* Soundbite & Interactive Control Deck */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        
+        {/* Heartbeat Panel (8 cols) */}
+        <div className="lg:col-span-8 bg-surface-container-low border border-surface-container-high p-6 flex flex-col justify-between shadow-xl relative">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <span className="typo-tags text-secondary uppercase tracking-widest block font-mono" id="hero-frequency-label">
+                {currentRealm.frequencyLabel}
+              </span>
+              <span className="typo-proj-title text-on-surface uppercase" id="hero-frequency-title">
+                {currentRealm.frequencyTitle}
+              </span>
+            </div>
+
+            {/* Audio Bar Visualizer */}
+            <div className="flex items-end gap-1.5 h-9 px-3 py-1.5 bg-surface-container-lowest border border-outline-variant/30 rounded" id="audio-visualizer-bars">
+              <div className="w-1.5 bg-secondary h-4 animate-pulse"></div>
+              <div className="w-1.5 bg-primary h-7 animate-pulse" style={{ animationDelay: '150ms' }}></div>
+              <div className="w-1.5 bg-tertiary h-8 animate-pulse" style={{ animationDelay: '300ms' }}></div>
+              <div className="w-1.5 bg-secondary h-5 animate-pulse" style={{ animationDelay: '450ms' }}></div>
+              <div className="w-1.5 bg-primary h-7 animate-pulse" style={{ animationDelay: '100ms' }}></div>
+              <div className="w-1.5 bg-secondary h-4 animate-pulse" style={{ animationDelay: '250ms' }}></div>
+              <div className="w-1.5 bg-tertiary h-6 animate-pulse" style={{ animationDelay: '400ms' }}></div>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-surface-container-high/80">
+            <button 
+              onClick={onActionPrimary}
+              className="px-5 py-3 bg-secondary text-on-secondary typo-tags uppercase font-bold flex items-center gap-2 shadow-[3px_3px_0px_var(--theme-primary-container)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer border-none" 
+              id="hero-action-primary"
+              type="button"
+            >
+              <span className="material-symbols-outlined text-[19px]" id="hero-action-primary-icon">
+                {currentRealm.actionPrimary.icon}
+              </span>
+              <span id="hero-action-primary-text">{currentRealm.actionPrimary.text}</span>
+            </button>
+
+            <button 
+              onClick={onActionSecondary}
+              className="px-5 py-3 bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/40 typo-tags uppercase font-semibold flex items-center gap-2 transition-all cursor-pointer" 
+              id="hero-action-secondary"
+              type="button"
+            >
+              <span className="material-symbols-outlined text-primary text-[18px]" id="hero-action-secondary-icon">
+                {currentRealm.actionSecondary.icon}
+              </span>
+              <span id="hero-action-secondary-text">{currentRealm.actionSecondary.text}</span>
+            </button>
+
+            {/* Dynamic Realm Special Action (e.g. Arise or Level Up tracker) */}
+            {currentRealm.specialAction && (
+              <button 
+                onClick={onActionSpecial}
+                className="px-4 py-3 bg-primary/20 text-primary border border-primary/50 typo-tags uppercase font-bold flex items-center gap-1.5 hover:bg-primary/30 transition-all cursor-pointer" 
+                id="hero-action-special"
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[18px]" id="hero-action-special-icon">
+                  {currentRealm.specialAction.icon}
+                </span>
+                <span id="hero-action-special-text">{currentRealm.specialAction.text}</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* SFX Override Panel (4 cols) */}
+        <div className="lg:col-span-4 bg-surface-container border border-surface-container-high p-6 flex flex-col justify-between shadow-xl relative overflow-hidden">
+          <div className="flex items-center justify-between">
+            <span className="typo-tags text-primary uppercase font-bold" id="sfx-panel-tag">
+              {currentRealm.sfxTag}
+            </span>
+            <span className="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+          </div>
+
+          <div className="my-4">
+            <div className="font-display text-4xl font-black text-secondary leading-none uppercase tracking-tight" id="sfx-badge-text">
+              {currentRealm.sfxText}
+            </div>
+            <p className="typo-meta text-on-surface-variant uppercase mt-2" id="sfx-badge-sub">
+              {currentRealm.sfxSub}
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between pt-3 border-t border-surface-container-high/60 typo-meta text-outline">
+            <span id="engine-telemetry-text">{currentRealm.engineTelemetry}</span>
+            <span className="text-secondary font-bold" id="fps-telemetry-text">{currentRealm.fpsTelemetry}</span>
+          </div>
+        </div>
+
       </div>
     </section>
   );

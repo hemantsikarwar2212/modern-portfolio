@@ -1,232 +1,180 @@
-/* Base Reset & Core Styles */
-@import './tokens.css';
+/* Tactical HUD Anime Design Tokens & Theme Palettes */
+:root {
+  --theme-primary: #faabff;
+  --theme-secondary: #eec12a;
+  --theme-tertiary: #7ad0ff;
+  --theme-glow: rgba(238, 193, 42, 0.4);
+  --theme-primary-container: #e446ff;
+  --bg-surface: #0e1320;
+  --bg-surface-lowest: #090e1b;
+  --bg-surface-low: #161b29;
+  --bg-surface-container: #1a1f2d;
+  --bg-surface-high: #252a38;
+  --bg-surface-highest: #303443;
+  --text-on-surface: #dee2f5;
+  --text-on-surface-variant: #d7c0d4;
+  --outline: #9f8a9e;
+  --outline-variant: #524152;
+}
+
+* {
+  box-sizing: border-box;
+}
 
 html, body {
   margin: 0;
   padding: 0;
   width: 100%;
   min-height: 100%;
-  background-color: var(--bg);
-  color: var(--on-surface);
-  font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.5;
-  overflow-x: hidden;
-  selection-background-color: var(--primary);
-  selection-color: var(--on-primary);
+  background-color: var(--bg-surface);
+  color: var(--text-on-surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, sans-serif;
+  overscroll-behavior: none;
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 ::selection {
-  background: var(--primary);
-  color: var(--on-primary);
+  background: var(--theme-secondary);
+  color: #000;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--surface);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--outline);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
+  display: none;
 }
 
-/* Typography Helpers */
-.font-display {
-  font-family: var(--font-display);
-}
-.font-mono {
-  font-family: var(--font-mono);
-}
-
-/* Tactical HUD Containers & Cards */
-.hud-card {
-  background-color: var(--surface-container-low);
-  border: 1px solid var(--outline);
-  padding: var(--space-lg);
-  position: relative;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.hud-card:hover {
-  border-color: var(--primary);
-  box-shadow: 0 0 15px var(--hud-glow);
-}
-
-/* Chamfered 45deg Corner Bracket Cutouts */
-.hud-chamfer {
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-}
-
-.hud-chamfer-both {
-  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
-}
-
-/* Corner Ticks Decoration */
-.corner-ticks {
-  position: relative;
-}
-.corner-ticks::before, .corner-ticks::after {
-  content: '';
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-color: var(--primary);
-  pointer-events: none;
-}
-.corner-ticks::before {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid var(--primary);
-  border-left: 2px solid var(--primary);
-}
-.corner-ticks::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 2px solid var(--primary);
-  border-right: 2px solid var(--primary);
-}
-
-/* Tactical Buttons */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-  background-color: var(--primary);
-  color: var(--on-primary);
-  font-family: var(--font-display);
+/* Strict Hierarchy Specific Typographic Classes */
+.typo-hero-title {
+  font-family: 'Anybody', sans-serif;
+  font-size: clamp(38px, 5vw, 56px);
   font-weight: 800;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 12px 24px;
-  border: none;
-  cursor: pointer;
-  box-shadow: var(--hard-shadow);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.25s ease;
-  text-decoration: none;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
-.btn-primary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--hard-shadow-alt);
+.typo-hero-sub {
+  font-size: clamp(16px, 2vw, 19px);
+  font-weight: 400;
+  line-height: 1.5;
+  font-family: ui-monospace, monospace;
 }
-.btn-primary:active {
-  transform: translate(2px, 2px);
-  box-shadow: none;
+.typo-section-title {
+  font-family: 'Anybody', sans-serif;
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-  background-color: var(--surface-container);
-  color: var(--on-surface);
-  font-family: var(--font-mono);
+.typo-proj-title {
+  font-family: 'Anybody', sans-serif;
+  font-size: clamp(18px, 2vw, 22px);
   font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 11px 20px;
-  border: 1px solid var(--outline);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-decoration: none;
+  line-height: 1.3;
 }
-.btn-secondary:hover {
-  border-color: var(--secondary);
-  color: var(--secondary);
-  background-color: var(--surface-container-high);
+.typo-body {
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 400;
+  line-height: 1.6;
+  font-family: ui-monospace, monospace;
 }
-
-/* Badges & Chips */
-.tag-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  font-size: 11px;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  background-color: var(--surface-container);
-  border: 1px solid var(--outline);
-  color: var(--on-surface-variant);
+.typo-meta {
+  font-size: clamp(11px, 0.95vw, 13px);
+  font-weight: 400;
+  line-height: 1.4;
+  font-family: ui-monospace, monospace;
+}
+.typo-tags {
+  font-size: clamp(11px, 0.85vw, 12px);
+  font-weight: 600;
+  line-height: 1.3;
+  font-family: ui-monospace, monospace;
+}
+.typo-footer {
+  font-size: clamp(12px, 0.95vw, 13px);
+  font-weight: 400;
+  line-height: 1.5;
+  font-family: ui-monospace, monospace;
 }
 
-.tag-chip.active {
-  border-color: var(--primary);
-  color: var(--primary);
-  background-color: rgba(250, 171, 255, 0.1);
+/* Marquee Infinite Smooth Scroll */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee-smooth {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.animate-marquee-smooth:hover {
+  animation-play-state: paused;
 }
 
-/* Animations */
-@keyframes pingSlow {
-  0% { transform: scale(1); opacity: 0.8; }
-  50% { transform: scale(1.6); opacity: 0; }
-  100% { transform: scale(1); opacity: 0.8; }
+/* Subtle Floating Tech Badges */
+@keyframes float-badge {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
 }
-.animate-ping-slow {
-  animation: pingSlow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+.float-item {
+  animation: float-badge 3.6s ease-in-out infinite;
+}
+.float-item:nth-child(2n) { animation: float-badge 3.6s ease-in-out infinite; }
+.float-item:nth-child(3n) { animation: float-badge 4.2s ease-in-out infinite 0.7s; }
+.float-item:nth-child(5n) { animation: float-badge 3.2s ease-in-out infinite 1.3s; }
+.float-item:nth-child(7n) { animation: float-badge 4.8s ease-in-out infinite 0.3s; }
+
+/* Flash notification for Level Up / Actions */
+@keyframes system-alert {
+  0% { transform: translate(-50%, -10px); opacity: 0; }
+  15% { transform: translate(-50%, 0); opacity: 1; }
+  85% { transform: translate(-50%, 0); opacity: 1; }
+  100% { transform: translate(-50%, -10px); opacity: 0; }
+}
+.animate-system-alert {
+  animation: system-alert 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.8; filter: drop-shadow(0 0 8px var(--primary)); }
-  50% { opacity: 1; filter: drop-shadow(0 0 20px var(--primary)); }
-}
-.animate-pulse-glow {
-  animation: pulseGlow 2.5s ease-in-out infinite;
-}
+/* Surface utilities */
+.bg-surface { background-color: var(--bg-surface); }
+.bg-surface-lowest { background-color: var(--bg-surface-lowest); }
+.bg-surface-low { background-color: var(--bg-surface-low); }
+.bg-surface-container { background-color: var(--bg-surface-container); }
+.bg-surface-high { background-color: var(--bg-surface-high); }
+.bg-surface-highest { background-color: var(--bg-surface-highest); }
 
-/* Speedline background dots */
-.speedline-grid {
-  background-image: radial-gradient(var(--outline) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
+.text-primary { color: var(--theme-primary); }
+.text-secondary { color: var(--theme-secondary); }
+.text-tertiary { color: var(--theme-tertiary); }
+.text-on-surface { color: var(--text-on-surface); }
+.text-on-surface-variant { color: var(--text-on-surface-variant); }
+.text-outline { color: var(--outline); }
 
-/* Container limits */
-.max-w-hud {
-  max-width: 1540px;
+.border-surface-container-high { border-color: var(--bg-surface-high); }
+.border-outline-variant { border-color: var(--outline-variant); }
+.border-secondary { border-color: var(--theme-secondary); }
+.border-primary { border-color: var(--theme-primary); }
+.border-tertiary { border-color: var(--theme-tertiary); }
+
+.bg-secondary { background-color: var(--theme-secondary); }
+.text-on-secondary { color: #090e1b; }
+.bg-primary { background-color: var(--theme-primary); }
+.text-on-primary { color: #090e1b; }
+
+/* Grid container */
+.max-w-7xl {
+  max-width: 80rem;
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--space-md);
-  padding-right: var(--space-md);
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
-@media (min-width: 1024px) {
-  .max-w-hud {
-    padding-left: var(--space-xl);
-    padding-right: var(--space-xl);
+@media (min-width: 640px) {
+  .max-w-7xl {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 }
-
-/* Responsive grid system */
-.grid-12 {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: var(--space-lg);
-}
-
-/* Form Input Tactical styling */
-.hud-input {
-  width: 100%;
-  background-color: var(--surface-container-lowest, #080d1a);
-  border: 1px solid var(--outline);
-  color: var(--on-surface);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  padding: 10px 14px;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.hud-input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 10px var(--hud-glow);
+@media (min-width: 1024px) {
+  .max-w-7xl {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
 }
