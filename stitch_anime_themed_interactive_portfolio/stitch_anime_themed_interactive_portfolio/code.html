@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZereFF // Multi-Realm Warrior Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "var(--bg-surface, #0e1320)",
+            "surface-container-lowest": "var(--bg-surface-lowest, #090e1b)",
+            "surface-container-low": "var(--bg-surface-low, #161b29)",
+            "surface-container": "var(--bg-surface-container, #1a1f2d)",
+            "surface-container-high": "var(--bg-surface-high, #252a38)",
+            "surface-container-highest": "#303443",
+            "primary": "var(--theme-primary, #faabff)",
+            "primary-container": "var(--theme-primary-container, #e446ff)",
+            "on-primary": "#570066",
+            "secondary": "var(--theme-secondary, #eec12a)",
+            "secondary-container": "#d0a600",
+            "on-secondary": "#3d2f00",
+            "tertiary": "var(--theme-tertiary, #7ad0ff)",
+            "outline": "#9f8a9e",
+            "outline-variant": "#524152",
+            "on-surface": "#dee2f5",
+            "on-surface-variant": "#d7c0d4"
+          },
+          fontFamily: {
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace', 'sans-serif'],
+            display: ['Anybody', 'sans-serif'],
+            body: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    :root {
+      --theme-primary: #faabff;
+      --theme-secondary: #eec12a;
+      --theme-tertiary: #7ad0ff;
+      --theme-glow: rgba(238, 193, 42, 0.4);
+      --theme-primary-container: #e446ff;
+      --bg-surface: #0e1320;
+      --bg-surface-lowest: #090e1b;
+      --bg-surface-low: #161b29;
+      --bg-surface-container: #1a1f2d;
+      --bg-surface-high: #252a38;
+    }
+
+    body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace, sans-serif;
+      overscroll-behavior: none;
+    }
+
+    /* Strict Hierarchy Specific Typographic Classes */
+    .typo-hero-title {
+      font-family: 'Anybody', sans-serif;
+      font-size: clamp(38px, 5vw, 48px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .typo-hero-sub {
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    .typo-section-title {
+      font-family: 'Anybody', sans-serif;
+      font-size: clamp(20px, 2.5vw, 24px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .typo-proj-title {
+      font-family: 'Anybody', sans-serif;
+      font-size: clamp(18px, 2vw, 20px);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .typo-body {
+      font-size: clamp(15px, 1.2vw, 17px);
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    .typo-meta {
+      font-size: clamp(12px, 1vw, 14px);
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    .typo-tags {
+      font-size: clamp(12px, 0.9vw, 13px);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .typo-footer {
+      font-size: clamp(13px, 1vw, 14px);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    /* Marquee Infinite Smooth Scroll */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee-smooth {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee-smooth:hover {
+      animation-play-state: paused;
+    }
+
+    /* Subtle Floating Tech Badges */
+    @keyframes float-badge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-item:nth-child(2n) { animation: float-badge 3.6s ease-in-out infinite; }
+    .float-item:nth-child(3n) { animation: float-badge 4.2s ease-in-out infinite 0.7s; }
+    .float-item:nth-child(5n) { animation: float-badge 3.2s ease-in-out infinite 1.3s; }
+    .float-item:nth-child(7n) { animation: float-badge 4.8s ease-in-out infinite 0.3s; }
+
+    /* Flash notification for Level Up / Actions */
+    @keyframes system-alert {
+      0% { transform: translateY(-10px); opacity: 0; }
+      20% { transform: translateY(0); opacity: 1; }
+      80% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-10px); opacity: 0; }
+    }
+    .animate-system-alert {
+      animation: system-alert 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    ::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-secondary selection:text-on-secondary transition-colors duration-500 relative">
+<!-- Background WebGL Shader -->
+<!-- STITCH_SHADER_START:ANIMATION_18 class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-40" -->
+<div class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-40" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_18" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_18');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+
+float snoise(vec2 v) {
+  const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+  vec2 i  = floor(v + dot(v, C.yy));
+  vec2 x0 = v - i + dot(i, C.xx);
+  vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+  vec4 x12 = x0.xyxy + C.xxzz;
+  x12.xy -= i1;
+  i = mod289(i);
+  vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+  vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+  m = m*m; m = m*m;
+  vec3 x = 2.0 * fract(p * C.www) - 1.0;
+  vec3 h = abs(x) - 0.5;
+  vec3 ox = floor(x + 0.5);
+  vec3 a0 = x - ox;
+  m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);
+  vec3 g;
+  g.x = a0.x * x0.x + h.x * x0.y;
+  g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+  return 130.0 * dot(m, g);
+}
+
+void main() {
+    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+    vec2 p = uv * 2.0 - 1.0;
+    p.x *= u_resolution.x / u_resolution.y;
+
+    float t = u_time * 0.35;
+    
+    // Grand Line ocean waves & cosmic Ki / Reiatsu / Chakra / Mana energy turbulence
+    float wave1 = snoise(vec2(p.x * 1.5 + t * 0.6, p.y * 1.8 - t * 0.4));
+    float wave2 = snoise(vec2(p.x * 3.0 - t * 0.5, p.y * 3.2 + t * 0.6));
+    float depth = smoothstep(-1.2, 1.2, p.y + wave1 * 0.15 + wave2 * 0.08);
+
+    // Deep dark void background matching #080D1A
+    vec3 bgDeep = vec3(0.03, 0.04, 0.08);
+    vec3 bgMid  = vec3(0.06, 0.08, 0.14);
+    vec3 col = mix(bgDeep, bgMid, depth);
+
+    // Divine celestial aura / Sun God Nika & God Ki radiant source
+    vec2 orbPos = vec2(0.55, 0.55);
+    float dist = length(p - orbPos);
+    float glow = exp(-dist * 1.5);
+
+    vec3 goldLight = vec3(1.0, 0.84, 0.25);
+    vec3 cyanKi    = vec3(0.2, 0.8, 1.0);
+    vec3 monarchP  = vec3(0.75, 0.2, 0.95);
+
+    col += goldLight * (glow * 0.45);
+    col += cyanKi * (max(0.0, wave1 * wave2) * 0.35);
+    
+    // Energy spark arcs
+    float spark = abs(snoise(vec2(p.x * 5.0 + t * 2.0, p.y * 5.0)));
+    float arc = smoothstep(0.92, 0.99, 1.0 - spark) * step(0.6, fract(u_time * 0.25));
+    col += mix(cyanKi, monarchP, 0.5) * arc * 1.2;
+
+    float vig = 1.0 - smoothstep(0.7, 1.5, length(p));
+    col *= vig;
+
+    gl_FragColor = vec4(col, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_18 -->
+<!-- Floating System Pop-Up Banner -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none hidden px-6 py-3 rounded-lg border border-secondary bg-surface-container-highest/95 backdrop-blur-md shadow-[0_0_30px_rgba(238,193,42,0.4)] items-center gap-3" id="system-banner">
+<span class="material-symbols-outlined text-secondary text-2xl" id="system-banner-icon">notifications_active</span>
+<div>
+<div class="typo-tags text-secondary font-mono font-bold uppercase tracking-widest" id="system-banner-title">[ SYSTEM NOTIFICATION ]</div>
+<div class="typo-meta text-on-surface font-mono font-bold" id="system-banner-desc">LEVEL UP: STATS ELEVATED TO S-RANK</div>
+</div>
+</div>
+<!-- Fixed Top Modern Clean Navbar -->
+<header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl border-b border-surface-container-high/60 shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+<div class="h-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+<!-- Left: Brand 'ZereFF' with Anime Glowing Liberation Badge -->
+<div class="flex items-center gap-3">
+<a class="flex items-center gap-2 group" href="#">
+<div class="relative flex items-center justify-center w-8 h-8 rounded-lg bg-surface-container-high border border-secondary/40 group-hover:border-primary transition-colors" id="brand-badge-box">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping absolute" id="brand-ping"></span>
+<span class="material-symbols-outlined text-[18px] text-secondary group-hover:text-primary transition-colors" id="brand-icon">bolt</span>
+</div>
+<span class="font-display font-bold text-xl tracking-wider text-on-surface group-hover:text-secondary transition-colors">
+            ZereFF
+          </span>
+</a>
+<div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary/10 border border-secondary/30 text-secondary typo-tags" id="navbar-subbadge">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" id="navbar-pulse"></span>
+<span id="navbar-hero-mode">GEAR 5 MK-V</span>
+</div>
+</div>
+<!-- Center Links: Projects, guestbook, Services, contact, Resume -->
+<nav class="hidden md:flex items-center gap-1 lg:gap-2">
+<a class="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all typo-tags" href="#grand-line-voyage">Projects</a>
+<a class="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all typo-tags" href="#guestbook">guestbook</a>
+<a class="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all typo-tags" href="#mastery-matrix">Services</a>
+<a class="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all typo-tags" href="#transponder-snail">contact</a>
+<a class="px-3 py-1.5 rounded-md text-secondary border border-secondary/30 hover:bg-secondary/10 transition-all typo-tags font-semibold" href="#resume">Resume ↗</a>
+</nav>
+<!-- Right: Theme Toggle & Straw Hat Avatar Emblem -->
+<div class="flex items-center gap-3">
+<!-- Liberation FX Audio Pill -->
+<button class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 text-primary typo-tags transition-all" id="audio-fx-btn">
+<span class="material-symbols-outlined text-[15px]" id="audio-btn-icon">graphic_eq</span>
+<span id="audio-btn-label">DUN-DO-TO</span>
+</button>
+<!-- Light/Dark Theme Toggle -->
+<button class="w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-all" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+<span class="material-symbols-outlined text-[18px]" id="theme-icon">dark_mode</span>
+</button>
+<!-- Straw Hat Logo / Avatar -->
+<div class="relative w-9 h-9 rounded-lg overflow-hidden border border-secondary/50 shadow-[0_0_10px_rgba(238,193,42,0.35)] shrink-0 bg-surface-container-lowest" id="avatar-container">
+<img alt="Warrior Emblem" class="w-full h-full object-cover" id="avatar-img" src="https://lh3.googleusercontent.com/aida/AEtjO1URtEhfB0FL_QZddjQMyXI768z94oYIKM9i7xnN0WRRJVyAKTaiX1GHhw-HU5L1Cd2ErJp7qAu5N4746w-92jx9_TaFhARgB5jf82fZfGKVRcOcK5ozsEPRnP9DfelDGopD6jTOEwG8bEgUhXhxZz4yJQm0vcIxct1zpWagnMNxcQfaeHYDDToWUzZFeK6JqSRk-8zcFwcoXgwVd4MtbWmhYXMhOpgYss_8wRKaQy0H-ooRQGuaOcgphQw"/>
+</div>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-surface/75 min-h-screen relative overflow-x-hidden">
+<!-- Atmospheric Ambient Aura -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-32 -left-32 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[140px] transition-colors duration-700" id="aura-1"></div>
+<div class="absolute top-1/3 -right-40 w-[650px] h-[650px] bg-secondary/10 rounded-full blur-[160px] transition-colors duration-700" id="aura-2"></div>
+<div class="absolute bottom-10 left-1/3 w-[550px] h-[550px] bg-tertiary/10 rounded-full blur-[140px] transition-colors duration-700" id="aura-3"></div>
+<div class="absolute inset-0 opacity-[0.025] bg-[radial-gradient(#faabff_1px,transparent_1px)] [background-size:24px_24px]"></div>
+</div>
+<!-- Hero Section -->
+<section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 min-w-0">
+<!-- Top Telemetry Strip -->
+<div class="flex flex-wrap items-center gap-2.5 mb-6">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-high text-secondary border border-secondary/30 typo-meta uppercase" id="hero-telemetry-pill">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping" id="hero-pill-dot"></span>
+<span id="hero-pill-text">DRUMS OF LIBERATION : ONLINE</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container text-on-surface-variant typo-meta uppercase">
+<span class="material-symbols-outlined text-[15px] text-primary" id="hero-freq-icon">sensors</span>
+<span id="hero-freq-text">HAKI FREQUENCY : 144.80 MHZ</span>
+</div>
+<div class="ml-auto hidden md:flex items-center gap-2 typo-meta text-outline">
+<span id="hero-pose-text">LOG POSE : LOCKED ON LAUGH TALE</span>
+<span class="text-tertiary font-bold" id="hero-coords-text">/// LAT 00°00' LNG 00°00'</span>
+</div>
+</div>
+<!-- Hero Header -->
+<div class="mb-8">
+<div class="inline-flex items-center gap-2 bg-primary/10 px-3 py-1 border border-primary/30 mb-3" id="hero-badge-box">
+<span class="typo-tags text-primary uppercase font-bold tracking-wider" id="hero-model-tag">[ AWAKENED // ZOAN MODEL NIKA ]</span>
+</div>
+<h1 class="typo-hero-title uppercase text-on-surface text-balance drop-shadow-md" id="hero-full-title">
+          GEAR 5 : <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary via-primary to-tertiary" id="hero-liberation-text">LIBERATION</span>
+</h1>
+<p class="typo-hero-sub text-on-surface-variant max-w-3xl mt-4" id="hero-bio-desc">
+          PORTFOLIO OF THE WARRIOR OF LIBERATION — CRAFTING REAL-TIME 3D, GLSL SHADERS &amp; UNTAMED WEB EXPERIENCES. RUPTURING DIGITAL CONSTRAINTS WITH HIGH-OCTANE CONQUEROR'S HAKI.
+        </p>
+</div>
+<!-- Soundbite & Interactive Control Deck -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Heartbeat Panel -->
+<div class="lg:col-span-8 bg-surface-container-low border border-surface-container-high p-6 flex flex-col justify-between shadow-xl relative">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div>
+<span class="typo-tags text-secondary uppercase tracking-widest block font-mono" id="hero-frequency-label">HEARTBEAT FREQUENCY</span>
+<span class="typo-proj-title text-on-surface uppercase" id="hero-frequency-title">DOOM DUT-DA-DA // BEAT OF FREEDOM</span>
+</div>
+<!-- Audio Bar Visualizer -->
+<div class="flex items-end gap-1.5 h-9 px-3 py-1.5 bg-surface-container-lowest border border-outline-variant/30 rounded" id="audio-visualizer-bars">
+<div class="w-1.5 bg-secondary h-4 animate-pulse"></div>
+<div class="w-1.5 bg-primary h-7 animate-pulse" style="animation-delay: 150ms"></div>
+<div class="w-1.5 bg-tertiary h-8 animate-pulse" style="animation-delay: 300ms"></div>
+<div class="w-1.5 bg-secondary h-5 animate-pulse" style="animation-delay: 450ms"></div>
+<div class="w-1.5 bg-primary h-7 animate-pulse" style="animation-delay: 100ms"></div>
+<div class="w-1.5 bg-secondary h-4 animate-pulse" style="animation-delay: 250ms"></div>
+<div class="w-1.5 bg-tertiary h-6 animate-pulse" style="animation-delay: 400ms"></div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 pt-4 border-t border-surface-container-high/80">
+<button class="px-5 py-3 bg-secondary text-on-secondary typo-tags uppercase font-bold flex items-center gap-2 shadow-[3px_3px_0px_var(--theme-primary-container)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer" id="hero-action-primary">
+<span class="material-symbols-outlined text-[19px]" id="hero-action-primary-icon">explore</span>
+<span id="hero-action-primary-text">SET SAIL ACROSS GRAND LINE</span>
+</button>
+<button class="px-5 py-3 bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant/40 typo-tags uppercase font-semibold flex items-center gap-2 transition-all cursor-pointer" id="hero-action-secondary">
+<span class="material-symbols-outlined text-primary text-[18px]" id="hero-action-secondary-icon">send_time_extension</span>
+<span id="hero-action-secondary-text">DISPATCH DEN DEN MUSHI</span>
+</button>
+<!-- Dynamic Realm Special Action (e.g. Arise or Level Up tracker) -->
+<button class="hidden px-4 py-3 bg-primary/20 text-primary border border-primary/50 typo-tags uppercase font-bold items-center gap-1.5 hover:bg-primary/30 transition-all cursor-pointer" id="hero-action-special">
+<span class="material-symbols-outlined text-[18px]" id="hero-action-special-icon">upgrade</span>
+<span id="hero-action-special-text">LEVEL UP [LVL 149]</span>
+</button>
+</div>
+</div>
+<!-- SFX Override Panel -->
+<div class="lg:col-span-4 bg-surface-container border border-surface-container-high p-6 flex flex-col justify-between shadow-xl relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="typo-tags text-primary uppercase font-bold" id="sfx-panel-tag">[ MANGA SFX OVERRIDE ]</span>
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+</div>
+<div class="my-4">
+<div class="font-display text-4xl font-black text-secondary leading-none uppercase tracking-tight" id="sfx-badge-text">
+              AHYA-HYA-HYA!
+            </div>
+<p class="typo-meta text-on-surface-variant uppercase mt-2" id="sfx-badge-sub">
+              RIDICULOUS PHYSICAL ELASTICITY &amp; REAL-TIME WEBGL FREEDOM
+            </p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-surface-container-high/60 typo-meta text-outline">
+<span id="engine-telemetry-text">ENGINE: THREE.JS / WGSL</span>
+<span class="text-secondary font-bold" id="fps-telemetry-text">120 FPS UNLOCKED</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION: THE GRAND LINE VOYAGE / PLANETARY TRAJECTORY / GATE ASCENSION (VERTICAL TIMELINE WITH ALTERNATING CARDS) -->
+<section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 min-w-0" id="grand-line-voyage">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-16">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="typo-tags text-secondary uppercase font-bold tracking-widest font-mono" id="trajectory-chapter-badge">CHAPTER IV // LOG POSE TRAJECTORY</span>
+<span class="w-1.5 h-1.5 bg-secondary" id="trajectory-bullet"></span>
+<span class="typo-tags text-tertiary uppercase" id="trajectory-substatus">CALM BELT BYPASS ACTIVE</span>
+</div>
+<h2 class="typo-section-title uppercase font-black tracking-tight text-on-surface text-2xl md:text-3xl" id="trajectory-main-heading">
+            THE GRAND LINE VOYAGE
+          </h2>
+<p class="typo-body text-on-surface-variant mt-1 max-w-2xl" id="trajectory-description">
+            Vertical navigational trajectory through high-impact WebGL islands. Thousand Sunny sails downwards as you chart the archipelago.
+          </p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container p-3 border border-surface-container-high self-start md:self-auto">
+<div class="w-9 h-9 bg-secondary flex items-center justify-center text-on-secondary" id="trajectory-status-box">
+<span class="material-symbols-outlined text-[22px]" id="trajectory-status-icon">sailing</span>
+</div>
+<div class="flex flex-col">
+<span class="typo-tags text-outline uppercase tracking-wider" id="trajectory-status-label">SUNNY VOYAGE STATUS</span>
+<span class="typo-meta text-secondary font-bold" id="trajectory-status-value">4 SECTORS CHARTED // 100% COMPLETE</span>
+</div>
+</div>
+</div>
+<!-- Vertical Timeline with Center Navigation Route & Alternating Left/Right Cards -->
+<div class="relative w-full">
+<!-- Central Vertical Route Line (Golden Dashed Navigational Line) -->
+<div class="absolute left-4 md:left-1/2 top-0 bottom-0 -translate-x-1/2 w-0.5 border-l-2 border-dashed border-secondary/50 z-0" id="timeline-central-line"></div>
+<!-- Thousand Sunny Ship / Instant Transmission / Gate Node Floating in Middle of Timeline -->
+<div class="sticky top-32 left-4 md:left-1/2 -translate-x-1/2 z-20 w-12 h-12 rounded-full bg-surface-container-highest border-2 border-secondary flex items-center justify-center shadow-[0_0_20px_var(--theme-secondary)] transition-all duration-500" id="trajectory-floating-orb">
+<span class="material-symbols-outlined text-secondary text-[26px] animate-bounce" id="trajectory-floating-icon">sailing</span>
+<span class="absolute -bottom-5 whitespace-nowrap px-1.5 py-0.5 bg-surface-container-lowest text-secondary typo-tags border border-secondary/40 font-bold uppercase" id="trajectory-floating-label">
+            SUNNY AFLOAT
+          </span>
+</div>
+<!-- Cards Container (Alternating Left/Right) -->
+<div class="flex flex-col gap-12 sm:gap-16 pt-6" id="timeline-cards-container">
+<!-- Will be populated dynamically by Javascript based on Realm -->
+</div>
+</div>
+</section>
+<!-- SECTION: SELECT COMBAT REALM (THEME SWITCHER WITH WORKING JS) -->
+<section class="relative z-10 w-full py-16 bg-surface-container-lowest/90 border-y border-surface-container-high">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+<div class="flex items-center gap-2 mb-2 text-center">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+<span class="typo-tags text-secondary uppercase font-bold tracking-widest font-mono">MULTI-DIMENSIONAL HERO PROTOCOL</span>
+</div>
+<h3 class="typo-section-title uppercase font-black text-on-surface mb-2 text-center">
+          SELECT COMBAT REALM
+        </h3>
+<p class="typo-meta text-on-surface-variant text-center max-w-xl mb-8">
+          Engage alternate warrior frequencies. Dynamically re-links theme shaders, neon accents, and sound profile telemetry.
+        </p>
+<!-- 5 Realm Switcher Buttons -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 w-full max-w-5xl">
+<!-- LUFFY (Gear 5 Nika) -->
+<button class="realm-btn p-4 flex flex-col items-center text-center bg-surface-container border-2 border-secondary shadow-[0_0_15px_rgba(238,193,42,0.3)] transition-all cursor-pointer" data-realm="luffy" type="button">
+<div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center text-secondary mb-2">
+<span class="material-symbols-outlined text-[24px]">wb_sunny</span>
+</div>
+<span class="badge-status typo-tags text-secondary uppercase font-bold font-mono">[ACTIVE]</span>
+<span class="typo-proj-title text-on-surface uppercase mt-1">LUFFY</span>
+<span class="typo-meta text-outline uppercase">GEAR 5 NIKA</span>
+</button>
+<!-- GOKU (Ultra Instinct) -->
+<button class="realm-btn p-4 flex flex-col items-center text-center bg-surface-container-low hover:bg-surface-container border border-surface-container-high hover:border-sky-400/50 transition-all opacity-80 hover:opacity-100 cursor-pointer" data-realm="goku" type="button">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-outline group-hover:text-sky-300 mb-2">
+<span class="material-symbols-outlined text-[24px]">electric_bolt</span>
+</div>
+<span class="badge-status typo-tags text-outline uppercase font-bold font-mono">[STANDBY]</span>
+<span class="typo-proj-title text-on-surface uppercase mt-1">GOKU</span>
+<span class="typo-meta text-outline uppercase">ULTRA INSTINCT</span>
+</button>
+<!-- JIN-WOO (Shadow Monarch) -->
+<button class="realm-btn p-4 flex flex-col items-center text-center bg-surface-container-low hover:bg-surface-container border border-surface-container-high hover:border-indigo-500/50 transition-all opacity-80 hover:opacity-100 cursor-pointer" data-realm="jinwoo" type="button">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-outline group-hover:text-cyan-400 mb-2">
+<span class="material-symbols-outlined text-[24px]">shield_person</span>
+</div>
+<span class="badge-status typo-tags text-outline uppercase font-bold font-mono">[STANDBY]</span>
+<span class="typo-proj-title text-on-surface uppercase mt-1">JIN-WOO</span>
+<span class="typo-meta text-outline uppercase">LEVEL UP MONARCH</span>
+</button>
+<!-- ICHIGO (Bankai Tensa) -->
+<button class="realm-btn p-4 flex flex-col items-center text-center bg-surface-container-low hover:bg-surface-container border border-surface-container-high hover:border-red-500/50 transition-all opacity-80 hover:opacity-100 cursor-pointer" data-realm="ichigo" type="button">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-outline group-hover:text-red-400 mb-2">
+<span class="material-symbols-outlined text-[24px]">swords</span>
+</div>
+<span class="badge-status typo-tags text-outline uppercase font-bold font-mono">[STANDBY]</span>
+<span class="typo-proj-title text-on-surface uppercase mt-1">ICHIGO</span>
+<span class="typo-meta text-outline uppercase">BANKAI TENSA</span>
+</button>
+<!-- NARUTO (Six Paths Sage) -->
+<button class="realm-btn p-4 flex flex-col items-center text-center bg-surface-container-low hover:bg-surface-container border border-surface-container-high hover:border-orange-500/50 transition-all opacity-80 hover:opacity-100 col-span-2 sm:col-span-1 cursor-pointer" data-realm="naruto" type="button">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-outline group-hover:text-orange-400 mb-2">
+<span class="material-symbols-outlined text-[24px]">cyclone</span>
+</div>
+<span class="badge-status typo-tags text-outline uppercase font-bold font-mono">[STANDBY]</span>
+<span class="typo-proj-title text-on-surface uppercase mt-1">NARUTO</span>
+<span class="typo-meta text-outline uppercase">SIX PATHS SAGE</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SECTION: HAKI & DEVIL FRUIT MASTERY (FLOATING / REVOLVING MARQUEE TICKER) -->
+<section class="relative z-10 w-full py-16 overflow-hidden" id="mastery-matrix">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">military_tech</span>
+<span class="typo-tags text-primary uppercase font-bold tracking-widest font-mono" id="mastery-telemetry-tag">BATTLE LEVEL AUDIT // CONTINUOUS REVOLVING STREAM</span>
+</div>
+<h2 class="typo-section-title uppercase font-black tracking-tight text-on-surface mt-1" id="mastery-main-title">
+            HAKI &amp; DEVIL FRUIT MASTERY
+          </h2>
+</div>
+<div class="typo-meta text-outline font-mono">
+<span>STREAM STATUS : </span>
+<span class="text-secondary font-bold" id="mastery-stream-status">INFINITE TICKER // AUTONOMOUS REVOLVE</span>
+</div>
+</div>
+<!-- Infinite Revolving Marquee Track -->
+<div class="relative w-full overflow-hidden mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+<div class="animate-marquee-smooth flex items-stretch gap-6 px-4" id="mastery-marquee-track">
+<!-- Populated dynamically via JS -->
+</div>
+</div>
+</section>
+<!-- SECTION: TECH STACK (FLOATING STYLE CLOUD / VIEW) -->
+<section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+<div class="text-center max-w-2xl mx-auto mb-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container text-secondary typo-tags uppercase font-mono mb-2">
+<span class="material-symbols-outlined text-[15px]">deployed_code</span>
+<span>WEAPONS CACHE // RUNTIMES &amp; COMPILERS</span>
+</div>
+<h3 class="typo-section-title uppercase font-black text-on-surface">TECH STACK MATRIX</h3>
+<p class="typo-body text-on-surface-variant mt-1">
+          Modern floating pill badges spanning core low-level systems, creative frontends, and AI pipelines.
+        </p>
+</div>
+<!-- Floating Badges Cloud -->
+<div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 max-w-5xl mx-auto">
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-secondary hover:text-secondary shadow-md typo-tags font-mono transition-all cursor-pointer">C</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-secondary hover:text-secondary shadow-md typo-tags font-mono transition-all cursor-pointer">C++</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-primary hover:text-primary shadow-md typo-tags font-mono transition-all cursor-pointer">Python</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-secondary hover:text-secondary shadow-md typo-tags font-mono transition-all cursor-pointer">JavaScript</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-tertiary hover:text-tertiary shadow-md typo-tags font-mono transition-all cursor-pointer">TypeScript</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-secondary hover:text-secondary shadow-md typo-tags font-mono transition-all cursor-pointer">HTML</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-tertiary hover:text-tertiary shadow-md typo-tags font-mono transition-all cursor-pointer">CSS</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-tertiary hover:text-tertiary shadow-md typo-tags font-mono transition-all cursor-pointer">React</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-on-surface hover:text-on-surface shadow-md typo-tags font-mono transition-all cursor-pointer">Next.js</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-tertiary hover:text-tertiary shadow-md typo-tags font-mono transition-all cursor-pointer">Tailwind</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-green-400 hover:text-green-400 shadow-md typo-tags font-mono transition-all cursor-pointer">Node.js</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-tertiary hover:text-tertiary shadow-md typo-tags font-mono transition-all cursor-pointer">Docker</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-orange-400 hover:text-orange-400 shadow-md typo-tags font-mono transition-all cursor-pointer">TensorFlow</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-red-400 hover:text-red-400 shadow-md typo-tags font-mono transition-all cursor-pointer">PyTorch</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-tertiary hover:text-tertiary shadow-md typo-tags font-mono transition-all cursor-pointer">NumPy</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-primary hover:text-primary shadow-md typo-tags font-mono transition-all cursor-pointer">Pandas</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-orange-400 hover:text-orange-400 shadow-md typo-tags font-mono transition-all cursor-pointer">Git</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-green-400 hover:text-green-400 shadow-md typo-tags font-mono transition-all cursor-pointer">Neovim</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-tertiary hover:text-tertiary shadow-md typo-tags font-mono transition-all cursor-pointer">Arch Linux</span>
+<span class="float-item px-4 py-2 rounded-lg bg-surface-container-low border border-surface-container-high hover:border-on-surface hover:text-on-surface shadow-md typo-tags font-mono transition-all cursor-pointer">Vercel</span>
+</div>
+</section>
+<!-- SECTION: GOLDEN TRANSMITTER TERMINAL [COLLABORATIONS] -->
+<section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 min-w-0" id="transponder-snail">
+<div class="bg-surface-container-low border border-surface-container-high p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+<!-- Glow Gradient Accent -->
+<div class="absolute -bottom-24 -right-24 w-80 h-80 bg-primary/15 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Telemetry Info -->
+<div class="lg:col-span-5 flex flex-col">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-[22px] animate-pulse" id="contact-panel-icon">phonelink_ring</span>
+<span class="typo-tags text-secondary uppercase font-bold tracking-widest font-mono">COMMISSIONS &amp; COLLABORATIONS</span>
+</div>
+<h3 class="typo-section-title uppercase font-black text-on-surface text-2xl sm:text-3xl mb-3" id="contact-panel-heading">
+              GOLDEN TRANSMITTER TERMINAL [COLLABORATIONS]
+            </h3>
+<p class="typo-body text-on-surface-variant mb-6" id="contact-panel-bio">
+              Ready to commission an untamed WebGL flagship experience, high-impact 3D interactions, or creative direction for your next venture? Pick up the receiver.
+            </p>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-3 p-3 bg-surface-container border border-surface-container-high">
+<span class="material-symbols-outlined text-tertiary">hub</span>
+<div class="flex flex-col">
+<span class="typo-tags text-outline uppercase font-mono">FREQUENCY CODE</span>
+<span class="typo-meta text-on-surface font-bold">WARRIOR@LIBERATION.STUDIO</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container border border-surface-container-high">
+<span class="material-symbols-outlined text-secondary" id="contact-status-icon">encrypted</span>
+<div class="flex flex-col">
+<span class="typo-tags text-outline uppercase font-mono">COMMISSION STATUS</span>
+<span class="typo-meta text-secondary font-bold" id="contact-status-meta">ACCEPTING NEW WORLD CLIENTS (Q3/Q4)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Interactive Form with Explicit Helpful Input Hints -->
+<div class="lg:col-span-7 bg-surface-container p-6 border border-surface-container-high shadow-xl">
+<form class="flex flex-col gap-4" id="commission-form" onsubmit="event.preventDefault(); showNotification('COMMISSION TRANSMITTED!', 'Receiver picked up across dimensions. Frequency locked.');">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Captain Identifier -->
+<div class="flex flex-col gap-1.5">
+<label class="typo-tags text-secondary uppercase font-mono font-bold" id="form-identifier-label">CAPTAIN / IDENTIFIER NAME</label>
+<input class="bg-surface-container-lowest border border-outline-variant/40 px-3.5 py-2.5 typo-meta text-on-surface placeholder:text-on-surface-variant/40 focus:border-secondary focus:ring-0 outline-none transition-colors" placeholder="Trafalgar Law // Heart Pirates" required="" type="text"/>
+</div>
+<!-- Den Den Mushi Frequency -->
+<div class="flex flex-col gap-1.5">
+<label class="typo-tags text-tertiary uppercase font-mono font-bold" id="form-frequency-label">DEN DEN MUSHI FREQ / EMAIL</label>
+<input class="bg-surface-container-lowest border border-outline-variant/40 px-3.5 py-2.5 typo-meta text-on-surface placeholder:text-on-surface-variant/40 focus:border-tertiary focus:ring-0 outline-none transition-colors" placeholder="captain@heart-pirates.org" required="" type="email"/>
+</div>
+</div>
+<!-- Voyage Objective -->
+<div class="flex flex-col gap-1.5">
+<label class="typo-tags text-outline uppercase font-mono font-bold">VOYAGE OBJECTIVE (PROJECT SCOPE)</label>
+<select class="bg-surface-container-lowest border border-outline-variant/40 px-3.5 py-2.5 typo-meta text-on-surface focus:border-secondary focus:ring-0 outline-none transition-colors">
+<option value="webgl">Realtime 3D WebGL Website</option>
+<option value="direction">Interactive Creative Direction</option>
+<option value="shaders">Custom Shaders &amp; Physics</option>
+<option value="full">Full Multiverse Digital Expedition</option>
+</select>
+</div>
+<!-- Project Intel Brief -->
+<div class="flex flex-col gap-1.5">
+<label class="typo-tags text-primary uppercase font-mono font-bold">PROJECT INTEL / SCOPE BRIEF</label>
+<textarea class="bg-surface-container-lowest border border-outline-variant/40 px-3.5 py-2.5 typo-meta text-on-surface placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-0 outline-none transition-colors resize-none" placeholder="Describe your project timeline, technical constraints, visual ambitions, and conqueror's level..." required="" rows="4"></textarea>
+</div>
+<!-- Golden Dispatch Button -->
+<button class="w-full py-3.5 bg-secondary text-on-secondary typo-tags uppercase font-black flex items-center justify-center gap-2 shadow-[4px_4px_0px_var(--theme-primary-container)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all mt-2 cursor-pointer" id="form-submit-button" type="submit">
+<span class="material-symbols-outlined text-[20px]" id="form-submit-icon">satellite_alt</span>
+<span id="form-submit-text">TRANSMIT PIRATE KING COMMISSION ⚡</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- Dedicated Guestbook Anchor Placeholder -->
+<div class="h-2" id="guestbook"></div>
+<div class="h-2" id="resume"></div>
+</main>
+<!-- Modern Clean Comprehensive Footer (Verbatim Requested Content) -->
+<footer class="w-full bg-surface-container-lowest border-t border-surface-container-high text-on-surface-variant py-12 relative z-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+<!-- Verbatim Requested Callout & Slot Booking CTA -->
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-surface-container-high/60">
+<div class="max-w-xl">
+<h4 class="typo-proj-title text-on-surface font-bold mb-1">Got something worth building?</h4>
+<p class="typo-body text-on-surface-variant">
+            Always open for collaborations, new ideas, or just a friendly chat.<br/>
+            Grab a slot if you'd rather talk it through.
+          </p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<a class="px-5 py-2.5 bg-secondary text-on-secondary typo-tags font-bold uppercase rounded shadow-md hover:bg-secondary/90 transition-all flex items-center gap-2" href="https://cal.com" rel="noopener noreferrer" target="_blank">
+<span>Grab a Slot 📅</span>
+</a>
+<a class="px-3.5 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface typo-tags font-mono transition-colors rounded border border-outline-variant/30" href="#">Discord</a>
+<a class="px-3.5 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface typo-tags font-mono transition-colors rounded border border-outline-variant/30" href="#">GitHub</a>
+<a class="px-3.5 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface typo-tags font-mono transition-colors rounded border border-outline-variant/30" href="#">X (Twitter)</a>
+</div>
+</div>
+<!-- Precision Metadata Bar -->
+<div class="flex flex-col md:flex-row items-center justify-between gap-4 typo-footer text-outline">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary" id="footer-pulse-dot"></span>
+<span id="footer-telemetry">THOUSAND SUNNY TELEMETRY : 38.4 KNOTS // COUPE DE BURST READY</span>
+</div>
+<div>
+<span id="footer-location">GRAND LINE // FINAL REACH // SECTOR LAUGH TALE</span>
+</div>
+<div class="typo-meta text-on-surface-variant">
+          © 2025 ZereFF // KAIZO SENSHI STUDIO. ALL RIGHTS RESERVED.
+        </div>
+</div>
+</div>
+</footer>
+<!-- Interactive JavaScript Engine Supporting Full 5 Multiverse Transformations -->
+<script>
+    // State Tracking for Interactive Upgrades
+    let currentHunterLevel = 149;
+    let strengthStat = 320;
+    let agilityStat = 312;
+
+    const REALM_DATA = {
+      luffy: {
+        colors: {
+          primary: '#faabff',
+          secondary: '#eec12a',
+          tertiary: '#7ad0ff',
+          glow: 'rgba(238, 193, 42, 0.4)',
+          primaryContainer: '#e446ff',
+          surfaceLowest: '#090e1b',
+          surfaceLow: '#161b29',
+          surface: '#0e1320',
+          surfaceContainer: '#1a1f2d',
+          surfaceHigh: '#252a38'
+        },
+        brandIcon: 'bolt',
+        modeTag: 'GEAR 5 MK-V',
+        audioLabel: 'DUN-DO-TO',
+        heroPill: 'DRUMS OF LIBERATION : ONLINE',
+        heroFreq: 'HAKI FREQUENCY : 144.80 MHZ',
+        heroPose: 'LOG POSE : LOCKED ON LAUGH TALE',
+        heroCoords: '/// LAT 00°00\' LNG 00°00\'',
+        heroModel: '[ AWAKENED // ZOAN MODEL NIKA ]',
+        heroTitlePrefix: 'GEAR 5 : ',
+        heroTitleHighlight: 'LIBERATION',
+        heroBio: 'PORTFOLIO OF THE WARRIOR OF LIBERATION — CRAFTING REAL-TIME 3D, GLSL SHADERS & UNTAMED WEB EXPERIENCES. RUPTURING DIGITAL CONSTRAINTS WITH HIGH-OCTANE CONQUEROR\'S HAKI.',
+        frequencyLabel: 'HEARTBEAT FREQUENCY',
+        frequencyTitle: 'DOOM DUT-DA-DA // BEAT OF FREEDOM',
+        sfxTag: '[ MANGA SFX OVERRIDE ]',
+        sfxText: 'AHYA-HYA-HYA!',
+        sfxSub: 'RIDICULOUS PHYSICAL ELASTICITY & REAL-TIME WEBGL FREEDOM',
+        engineTelemetry: 'ENGINE: THREE.JS / WGSL',
+        fpsTelemetry: '120 FPS UNLOCKED',
+        actionPrimary: { text: 'SET SAIL ACROSS GRAND LINE', icon: 'explore' },
+        actionSecondary: { text: 'DISPATCH DEN DEN MUSHI', icon: 'send_time_extension' },
+        specialAction: null,
+        trajectory: {
+          chapter: 'CHAPTER IV // LOG POSE TRAJECTORY',
+          substatus: 'CALM BELT BYPASS ACTIVE',
+          title: 'THE GRAND LINE VOYAGE',
+          description: 'Vertical navigational trajectory through high-impact WebGL islands. Thousand Sunny sails downwards as you chart the archipelago.',
+          statusIcon: 'sailing',
+          statusLabel: 'SUNNY VOYAGE STATUS',
+          statusValue: '4 SECTORS CHARTED // 100% COMPLETE',
+          floatingIcon: 'sailing',
+          floatingLabel: 'SUNNY AFLOAT',
+          cards: [
+            {
+              sec: 'SEC_01 // ENIES LOBBY',
+              badge: '3D ENGINE',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDjGs1IkPodWl5Nazvg31uwdz_z6_Kx5Jh2oBOPlWWFidDVC59XfPOI3x7nVlUy2igAx0GzKLtP-sdbPrJID87rxkKKWLSbcMadS3GugpSsKl8b-sF3NAPqEYLrpx01ULJP380-MIHmVQzbSiJbneHoMJA7pg8hhJDNhx-BwOvu_Y4YkRK5_oN52KEGPAaVT4FTH4NxslgZfi2-MNM_bO6Bsx1LQSBA7tbvv9U9FOJJqNQ4eM27P6-JWQ',
+              stream: '120 FPS FLUID COMPUTE',
+              streamIcon: 'stream',
+              title: 'CELESTIAL ENGINE',
+              desc: 'Realtime 3D Particle Universe simulating cosmic ocean currents using WebGL & custom GPGPU compute passes.',
+              tags: ['#THREE.JS', '#GLSL', '#GPGPU']
+            },
+            {
+              sec: 'SEC_02 // ONIGASHIMA',
+              badge: 'WEBGPU SKY',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDHZk1d-EvDIsg_aRkCfQuh1UYQe3BVwPJ4YJ8t08_C0d1hWsxQxpUbFSZvrPOPMbUTAloys0HKLbZCgmGPVjDcRvM6Oy-vo6zc0c4NcHqBtkB4VF2CgWu9c-v65svI1mizu4m1GVgSTo6NMN7TNbpqdMZqgSbNf6qOKPXfuL2qK9dLJg-FydzIaAlePTsCJCr6dagFrARAvVMNi12PQt0qLBp3ZMaZmTQdOqXMHDo5HZdCli04NiQ5A',
+              stream: 'VOLUMETRIC RAYMARCH',
+              streamIcon: 'cloud',
+              title: 'KAIDO DRAGON FLIGHT',
+              desc: 'WebGPU procedural clouds and dragon aerodynamics with real-time lightning deformation physics.',
+              tags: ['#WEBGPU', '#WGSL', '#PHYSICS']
+            },
+            {
+              sec: 'SEC_03 // EGGHEAD ISLAND',
+              badge: 'HOLOGRAPHY',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZQFsHCfYuwoS7nt6CzXy-88mw0exqpmTFLBmLcLVwXuisjJvfwbwo2-k-EZHqyQYg3cmvOdIA6Z3F9WGwNgxH1NRTQhTHmssbivJjhlRbqNP1VMprdK-MqE6Dx0Vkkdboa-1rvvtr1_dy9DkEjrzxYkfVAngCyGv-fw7he9d-D5TpM4mKAZfvB1kE1lIfzIiiGwuXT3D9GYJWVurZNmMeZuu1IiAKJF-kw39pnPo_MauJMlbsCfSSyQ',
+              stream: 'SPATIAL UI & SYNTH',
+              streamIcon: 'view_in_ar',
+              title: 'VEGACORE UI',
+              desc: 'Futuristic holographic canvas with gesture-driven 3D navigation and interactive synthetic audio synthesizer.',
+              tags: ['#WEB_AUDIO', '#RIVE', '#CANVAS']
+            },
+            {
+              sec: 'SEC_04 // LAUGH TALE',
+              badge: 'JOYBOY LEGACY',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCcWz_InpRXDOon_-E3UFKCC09i6W-U0FqmVqr_zotXrr4LgA2hcWcWhQiz-qGD7N9oEYyaZawyJ4lD2999esSUCZ0BedPqA9k_X5nY3VaOZcWjbUKXmp9NAYC68jLWlhFHnf7uVXgUM-NQ8tdUKILbLXXkQP1ozO3K0j7Tvs6Q8WPPE6xdYogthXSoIKMOxuFjyiTMvQgdqjNU5xhPS1i5O0qgLY8VH3FOPwzIP3dRxoQTnn0R-NCH8A',
+              stream: 'WEBGL COMIC & PARALLAX',
+              streamIcon: 'auto_stories',
+              title: 'JOYBOY ODYSSEY',
+              desc: 'Interactive 3D storytelling reader transforming manga panels into parallax depth maps and shader animations.',
+              tags: ['#GSAP', '#PARALLAX', '#SHADERS']
+            }
+          ]
+        },
+        masteryTitle: 'HAKI & DEVIL FRUIT MASTERY',
+        masteryItems: [
+          { name: 'SUPREME KING HAKI', level: '99%', title: 'WEBGL & GLSL SHADERS', desc: 'Direct GPU pipeline orchestration, fragment shaders, raymarching & post-processing passes.', grade: 'SUPREME EMPEROR' },
+          { name: 'HARDENING ARMAMENT', level: '96%', title: 'THREE.JS & 2D PHYSICS', desc: 'Kinematic rigid bodies, verlet cloth simulation, custom geometries, instanced mesh rendering.', grade: 'ADVANCED RYUO' },
+          { name: 'FUTURE SIGHT SENSORY', level: '98%', title: 'GSAP & INTERACTIVE PHYSICS', desc: 'Complex scroll orchestrations, spring physics, velocity-matching cursor drag & micro-interactions.', grade: 'FUTURE SIGHT' },
+          { name: 'MYTHICAL ZOAN AWAKEN', level: '100%', title: 'CREATIVE TECH & WEB ARCHITECTURE', desc: 'Boundless interface elasticity, custom Rive runtime integration, zero-latency asset streaming.', grade: 'GOD TIER (NIKA)' },
+          { name: 'CONQUEROR\'S FLOW', level: '99.5%', title: 'GPGPU COMPUTE & RAYMARCHING', desc: 'Parallel particle kinematics, signed distance fields (SDF), and custom WebGPU compute kernels.', grade: 'ADVANCED EMISSION' }
+        ],
+        contact: {
+          icon: 'phonelink_ring',
+          heading: 'GOLDEN TRANSMITTER TERMINAL [COLLABORATIONS]',
+          bio: 'Ready to commission an untamed WebGL flagship experience, high-impact 3D interactions, or creative direction for your next venture? Pick up the receiver.',
+          identifierLabel: 'CAPTAIN / IDENTIFIER NAME',
+          frequencyLabel: 'DEN DEN MUSHI FREQ / EMAIL',
+          submitText: 'TRANSMIT PIRATE KING COMMISSION ⚡',
+          submitIcon: 'satellite_alt',
+          statusMeta: 'ACCEPTING NEW WORLD CLIENTS (Q3/Q4)'
+        },
+        footer: {
+          telemetry: 'THOUSAND SUNNY TELEMETRY : 38.4 KNOTS // COUPE DE BURST READY',
+          location: 'GRAND LINE // FINAL REACH // SECTOR LAUGH TALE'
+        }
+      },
+      goku: {
+        colors: {
+          primary: '#80d8ff',
+          secondary: '#ffd700',
+          tertiary: '#e0f7fa',
+          glow: 'rgba(128, 216, 255, 0.4)',
+          primaryContainer: '#0091ea',
+          surfaceLowest: '#080d1a',
+          surfaceLow: '#10192e',
+          surface: '#0c1324',
+          surfaceContainer: '#162340',
+          surfaceHigh: '#1d2f55'
+        },
+        brandIcon: 'electric_bolt',
+        modeTag: 'ULTRA INSTINCT OMEN',
+        audioLabel: 'KAME-HAME-HA',
+        heroPill: 'GOD KI AUTONOMOUS STATE : ENGAGED',
+        heroFreq: 'KI HARMONIC FREQUENCY : 777.77 GHZ',
+        heroPose: 'INSTANT TRANSMISSION : LOCKED ON BEERUS PLANET',
+        heroCoords: '/// UNIVERSE 7 // SECTOR 884-Z',
+        heroModel: '[ DIVINE TECHNIQUE // MIGRATTE NO GOKUI ]',
+        heroTitlePrefix: 'GOKU : ',
+        heroTitleHighlight: 'ULTRA INSTINCT',
+        heroBio: 'REAL-TIME 3D EXPERIENCES EVOLVED BEYOND THOUGHT. AUTONOMOUS CODE ACCELERATION, GOD-KI PARTICLES & UNBOUNDED COSMIC WEB EXPERIENCES SHEDDING MENTAL FRICTION.',
+        frequencyLabel: 'KI LEVEL OSCILLATION',
+        frequencyTitle: 'DIVINE HEAT // AUTONOMOUS DODGE PROTOCOL',
+        sfxTag: '[ KI DISCHARGE TELEMETRY ]',
+        sfxText: 'KA... ME... HA... ME... HA!',
+        sfxSub: 'INSTANT TRANSMISSION RAYMARCHING & GOD KI HEAT RADIANCE',
+        engineTelemetry: 'ENGINE: WEBGPU COMPUTE / WGSL',
+        fpsTelemetry: 'UNBOUNDED MULTIVERSE FPS',
+        actionPrimary: { text: 'VISIT THE PLANET / INSTANT TRANSMISSION', icon: 'travel_explore' },
+        actionSecondary: { text: 'DISPATCH SACRED KAI TELEPATHY', icon: 'psychology' },
+        specialAction: { text: 'CHARGE GOD KI PULSE ⚡', icon: 'bolt' },
+        trajectory: {
+          chapter: 'COSMIC PLANETARY TRAJECTORY // UNIVERSE 7',
+          substatus: 'INSTANT TRANSMISSION READY',
+          title: 'VISIT THE PLANETS',
+          description: 'Multiverse interstellar navigation trajectory through the cosmos. Teleport through divine celestial waypoints with Instant Transmission.',
+          statusIcon: 'planet',
+          statusLabel: 'WARP NAVIGATOR',
+          statusValue: '4 CELESTIAL PLANETS // WARP LOCK 100%',
+          floatingIcon: 'flare',
+          floatingLabel: 'TRANSMISSION ANCHOR',
+          cards: [
+            {
+              sec: 'PLANET_01 // EARTH (CAPSULE CORP)',
+              badge: 'QUANTUM GRAVITY',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDjGs1IkPodWl5Nazvg31uwdz_z6_Kx5Jh2oBOPlWWFidDVC59XfPOI3x7nVlUy2igAx0GzKLtP-sdbPrJID87rxkKKWLSbcMadS3GugpSsKl8b-sF3NAPqEYLrpx01ULJP380-MIHmVQzbSiJbneHoMJA7pg8hhJDNhx-BwOvu_Y4YkRK5_oN52KEGPAaVT4FTH4NxslgZfi2-MNM_bO6Bsx1LQSBA7tbvv9U9FOJJqNQ4eM27P6-JWQ',
+              stream: '400X GRAVITY CHAMBER',
+              streamIcon: 'speed',
+              title: 'CAPSULE CORP GRAVITY RIG',
+              desc: 'High-density kinematic simulator rendering 500,000 instanced physics entities under hyper-gravity constraints.',
+              tags: ['#THREE.JS', '#GRAVITY', '#PHYSICS']
+            },
+            {
+              sec: 'PLANET_02 // NAMEK ANCIENT GROUNDS',
+              badge: 'DRAGON RADAR',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDHZk1d-EvDIsg_aRkCfQuh1UYQe3BVwPJ4YJ8t08_C0d1hWsxQxpUbFSZvrPOPMbUTAloys0HKLbZCgmGPVjDcRvM6Oy-vo6zc0c4NcHqBtkB4VF2CgWu9c-v65svI1mizu4m1GVgSTo6NMN7TNbpqdMZqgSbNf6qOKPXfuL2qK9dLJg-FydzIaAlePTsCJCr6dagFrARAvVMNi12PQt0qLBp3ZMaZmTQdOqXMHDo5HZdCli04NiQ5A',
+              stream: 'PORUNGA SPIRIT SPHERE',
+              streamIcon: 'radar',
+              title: 'NAMEK DRAGON RADIANCE',
+              desc: 'Procedural WebGPU shader recreating planetary atmosphere storms and green auroral plasma waves.',
+              tags: ['#WEBGPU', '#WGSL', '#ATMOSPHERE']
+            },
+            {
+              sec: 'PLANET_03 // BEERUS DIVINE SANCTUM',
+              badge: 'HAKAI ENERGY',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZQFsHCfYuwoS7nt6CzXy-88mw0exqpmTFLBmLcLVwXuisjJvfwbwo2-k-EZHqyQYg3cmvOdIA6Z3F9WGwNgxH1NRTQhTHmssbivJjhlRbqNP1VMprdK-MqE6Dx0Vkkdboa-1rvvtr1_dy9DkEjrzxYkfVAngCyGv-fw7he9d-D5TpM4mKAZfvB1kE1lIfzIiiGwuXT3D9GYJWVurZNmMeZuu1IiAKJF-kw39pnPo_MauJMlbsCfSSyQ',
+              stream: 'DESTRUCTION PARTICLE CLOUD',
+              streamIcon: 'auto_awesome',
+              title: 'BEERUS PLANETARY ORBIT',
+              desc: 'Volumetric raymarching shader rendering cosmic hourglass trees and purple destruction energy fields.',
+              tags: ['#RAYMARCH', '#VOLUMETRIC', '#SHADERS']
+            },
+            {
+              sec: 'PLANET_04 // TOURNAMENT OF POWER NULL REALM',
+              badge: 'SACRED ZERO WORLD',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCcWz_InpRXDOon_-E3UFKCC09i6W-U0FqmVqr_zotXrr4LgA2hcWcWhQiz-qGD7N9oEYyaZawyJ4lD2999esSUCZ0BedPqA9k_X5nY3VaOZcWjbUKXmp9NAYC68jLWlhFHnf7uVXgUM-NQ8tdUKILbLXXkQP1ozO3K0j7Tvs6Q8WPPE6xdYogthXSoIKMOxuFjyiTMvQgdqjNU5xhPS1i5O0qgLY8VH3FOPwzIP3dRxoQTnn0R-NCH8A',
+              stream: 'ULTRA INSTINCT SILVER AURA',
+              streamIcon: 'shutter_speed',
+              title: 'WORLD OF VOID ARENA',
+              desc: 'Multi-layer spatial audio and particle vortex reacting to speed of light reflex triggers.',
+              tags: ['#GSAP', '#POST_PROCESSING', '#SPATIAL']
+            }
+          ]
+        },
+        masteryTitle: 'SAIYAN & DIVINE GOD KI MASTERY',
+        masteryItems: [
+          { name: 'ULTRA INSTINCT AUTONOMOUS', level: '100%', title: 'AUTONOMOUS REACTION SHADERS', desc: 'Zero-latency GPU rendering bypassing central thread overhead.', grade: 'ANGELIC LEVEL' },
+          { name: 'SUPER SAIYAN BLUE GOD KI', level: '98%', title: 'WEBGPU COMPUTE PIPELINES', desc: 'Massive compute shaders rendering hyper-dense particle aura meshes.', grade: 'DIVINE DEITY' },
+          { name: 'SPIRIT BOMB COMPUTE PASS', level: '99%', title: 'GLOBAL STATE SYNCHRONIZATION', desc: 'Realtime WebSocket collective data-pooling with live client nodes.', grade: 'UNIVERSAL SPIRIT' },
+          { name: 'INSTANT TRANSMISSION POINTER', level: '99.9%', title: 'SPATIAL TELEPORTATION DOM', desc: 'Instantaneous client-side route swapping with zero bundle footprint.', grade: 'YARDRAT SECRET' }
+        ],
+        contact: {
+          icon: 'contactless',
+          heading: 'KAIOSHIN TELEPATHIC LINK [COLLABORATIONS]',
+          bio: 'Ready to commission divine WebGL creations, god-tier shader kinetics, or cosmic digital architecture? Transmit your signal to Universe 7.',
+          identifierLabel: 'WARRIOR / SAIYAN IDENTIFIER',
+          frequencyLabel: 'TELEPATHIC KI FREQUENCY / EMAIL',
+          submitText: 'TRANSMIT INSTANT TRANSMISSION SIGNAL ⚡',
+          submitIcon: 'flash_on',
+          statusMeta: 'ACCEPTING MULTIVERSE MISSIONS'
+        },
+        footer: {
+          telemetry: 'WARP NAVIGATION STATUS : 99.99% C // INSTANT TRANSMISSION STANDBY',
+          location: 'UNIVERSE 7 // WORLD OF VOID // SANCTUM OF KAI'
+        }
+      },
+      jinwoo: {
+        colors: {
+          primary: '#7c4dff',
+          secondary: '#00e5ff',
+          tertiary: '#651fff',
+          glow: 'rgba(0, 229, 255, 0.4)',
+          primaryContainer: '#4a148c',
+          surfaceLowest: '#070814',
+          surfaceLow: '#0e1024',
+          surface: '#0a0b1c',
+          surfaceContainer: '#141834',
+          surfaceHigh: '#1d2247'
+        },
+        brandIcon: 'shield_person',
+        modeTag: 'SHADOW MONARCH S-RANK',
+        audioLabel: 'A R I S E',
+        heroPill: 'SYSTEM PROTOCOL : PLAYER AWAKENED',
+        heroFreq: 'MANA FREQUENCY : 999.90 MP',
+        heroPose: 'SHADOW REALM : ARISE COMMAND PRIME',
+        heroCoords: '/// GATE LOC : DOUBLE DUNGEON',
+        heroModel: '[ ARCHITECT SYSTEM // MONARCH OF SHADOWS ]',
+        heroTitlePrefix: 'JIN-WOO : ',
+        heroTitleHighlight: 'SHADOW MONARCH',
+        heroBio: 'SOLO LEVELING ARCHITECTURE — CLIMBING S-RANK DUNGEONS FROM E-RANK WEAKEST TO UNSTOPPABLE SHADOW MONARCH. RE-ANIMATING DIGITAL SOLDIERS WITH BLUE NEON MANA.',
+        frequencyLabel: 'SHADOW EXTRACTION RATE',
+        frequencyTitle: 'ARISE [일어나라] // SOVEREIGN OF DEATH',
+        sfxTag: '[ HUNTER SYSTEM COMMAND ]',
+        sfxText: 'A R I S E . . .',
+        sfxSub: 'SHADOW MONARCH DOMAIN EXPANSION & SUMMONED NECROMANTIC PARTICLES',
+        engineTelemetry: 'SYSTEM: PLAYER SOVEREIGN OS',
+        fpsTelemetry: 'INFINITE MANA RECOVERY',
+        actionPrimary: { text: 'ENTER S-RANK GATE CLIMB', icon: 'door_sliding' },
+        actionSecondary: { text: 'COMMAND SHADOW ARMY [일어나라]', icon: 'groups' },
+        specialAction: { text: 'LEVEL UP [STATUS UPGRADE]', icon: 'upgrade' },
+        trajectory: {
+          chapter: 'HUNTER LEVEL UP & GATE ASCENSION',
+          substatus: 'RED GATE THREAT NEUTRALIZED',
+          title: 'DUNGEON GATES & TOWER CLIMB',
+          description: 'Ascending through perilous monster gates. Level up from weak E-Rank to immortal S-Rank Shadow Monarch.',
+          statusIcon: 'door_front',
+          statusLabel: 'HUNTER STATUS',
+          statusValue: 'LEVEL 149 MONARCH // GATE CLEARED',
+          floatingIcon: 'auto_awesome_motion',
+          floatingLabel: 'S-RANK HUNTER',
+          cards: [
+            {
+              sec: 'GATE_01 // D-RANK DUAL DUNGEON',
+              badge: 'STATUE OF GOD',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDjGs1IkPodWl5Nazvg31uwdz_z6_Kx5Jh2oBOPlWWFidDVC59XfPOI3x7nVlUy2igAx0GzKLtP-sdbPrJID87rxkKKWLSbcMadS3GugpSsKl8b-sF3NAPqEYLrpx01ULJP380-MIHmVQzbSiJbneHoMJA7pg8hhJDNhx-BwOvu_Y4YkRK5_oN52KEGPAaVT4FTH4NxslgZfi2-MNM_bO6Bsx1LQSBA7tbvv9U9FOJJqNQ4eM27P6-JWQ',
+              stream: 'SYSTEM INITIALIZATION',
+              streamIcon: 'lock_open',
+              title: 'DOUBLE DUNGEON COURAGE',
+              desc: 'System awakening terminal rendering the three sacred commandments using dynamic WebGL text distortion.',
+              tags: ['#AWAKENING', '#SYSTEM_OS', '#WEBGL']
+            },
+            {
+              sec: 'GATE_02 // DEMON CASTLE FLOOR 100',
+              badge: 'BARAN SOVEREIGN',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDHZk1d-EvDIsg_aRkCfQuh1UYQe3BVwPJ4YJ8t08_C0d1hWsxQxpUbFSZvrPOPMbUTAloys0HKLbZCgmGPVjDcRvM6Oy-vo6zc0c4NcHqBtkB4VF2CgWu9c-v65svI1mizu4m1GVgSTo6NMN7TNbpqdMZqgSbNf6qOKPXfuL2qK9dLJg-FydzIaAlePTsCJCr6dagFrARAvVMNi12PQt0qLBp3ZMaZmTQdOqXMHDo5HZdCli04NiQ5A',
+              stream: 'ELIXIR OF LIFE COMPONENT',
+              streamIcon: 'local_fire_department',
+              title: 'DEMON KING LIGHTNING TOWER',
+              desc: 'Real-time chain lightning shaders and flame demons computed via parallel fragment shaders.',
+              tags: ['#THREEJS', '#LIGHTNING', '#SHADERS']
+            },
+            {
+              sec: 'GATE_03 // JEJU ISLAND ANT NEST',
+              badge: 'BERU SUMMON',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZQFsHCfYuwoS7nt6CzXy-88mw0exqpmTFLBmLcLVwXuisjJvfwbwo2-k-EZHqyQYg3cmvOdIA6Z3F9WGwNgxH1NRTQhTHmssbivJjhlRbqNP1VMprdK-MqE6Dx0Vkkdboa-1rvvtr1_dy9DkEjrzxYkfVAngCyGv-fw7he9d-D5TpM4mKAZfvB1kE1lIfzIiiGwuXT3D9GYJWVurZNmMeZuu1IiAKJF-kw39pnPo_MauJMlbsCfSSyQ',
+              stream: '130,000 SHADOW EXTRACT',
+              streamIcon: 'bug_report',
+              title: 'ANT KING EXTRACTION',
+              desc: 'Massive swarm particle animation depicting the extraction of shadow commander Beru.',
+              tags: ['#SWARM', '#GPGPU', '#CANVAS']
+            },
+            {
+              sec: 'GATE_04 // MONARCH SANCTUM GATE',
+              badge: 'MONARCH OF SHADOWS',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCcWz_InpRXDOon_-E3UFKCC09i6W-U0FqmVqr_zotXrr4LgA2hcWcWhQiz-qGD7N9oEYyaZawyJ4lD2999esSUCZ0BedPqA9k_X5nY3VaOZcWjbUKXmp9NAYC68jLWlhFHnf7uVXgUM-NQ8tdUKILbLXXkQP1ozO3K0j7Tvs6Q8WPPE6xdYogthXSoIKMOxuFjyiTMvQgdqjNU5xhPS1i5O0qgLY8VH3FOPwzIP3dRxoQTnn0R-NCH8A',
+              stream: 'SHADOW DOMAIN MAX EXPANSION',
+              streamIcon: 'filter_drama',
+              title: 'ASHBORN SANCTUM SOVEREIGN',
+              desc: 'Endless shadow fog shader with interactive mouse-distorted gravity wells and blue flame tendrils.',
+              tags: ['#GSAP', '#GLSL', '#MANA']
+            }
+          ]
+        },
+        masteryTitle: 'SHADOW MONARCH SYSTEM & STAT MATRIX',
+        masteryItems: [
+          { name: 'SHADOW EXTRACTION (ARISE)', level: '100%', title: 'REACT VIRTUAL SHADOW REHYDRATION', desc: 'Instantly resurrects DOM states without re-render cascades.', grade: 'MONARCH COMMAND' },
+          { name: 'RULER\'S AUTHORITY (TELEKINESIS)', level: '99%', title: 'PHYSICS DRAG & FREEFALL', desc: 'Sub-pixel pointer prediction and gravitational kinetic drag calculations.', grade: 'SOVEREIGN WILL' },
+          { name: 'MONARCH\'S DOMAIN MESH', level: '98.5%', title: 'GLSL DARK MATTER MESH', desc: 'Black/indigo shadow ground shader amplifying visual contrast.', grade: 'MAX DOMAIN' },
+          { name: 'STEALTH & AGILITY PIPELINE', level: '97%', title: 'WEB WORKERS COMPLIANCE', desc: 'Offloading heavy matrix arithmetic to background threads seamlessly.', grade: 'S-RANK SPEED' }
+        ],
+        contact: {
+          icon: 'mark_email_unread',
+          heading: 'HUNTER ASSOCIATION TERMINAL [RAID COMMISSIONS]',
+          bio: 'Looking to hire the Shadow Monarch for impossible digital raids, S-Rank WebGL frontends, or full-stack software conquests? Submit your raid request.',
+          identifierLabel: 'HUNTER GUILD / CLIENT NAME',
+          frequencyLabel: 'ASSOCIATION FREQ / COMMUNICATOR',
+          submitText: 'SUBMIT S-RANK RAID COMMISSION ⚔️',
+          submitIcon: 'security',
+          statusMeta: 'ACCEPTING NATIONAL LEVEL HUNTER CONTRACTS'
+        },
+        footer: {
+          telemetry: 'HUNTER STATS : STR 320 // AGI 312 // INT 340 // PER 290',
+          location: 'SEOUL // AHJIN GUILD HQ // SHADOW DOMAIN'
+        }
+      },
+      ichigo: {
+        colors: {
+          primary: '#ff3344',
+          secondary: '#ff5252',
+          tertiary: '#ff8a80',
+          glow: 'rgba(255, 51, 68, 0.4)',
+          primaryContainer: '#b71c1c',
+          surfaceLowest: '#0d0708',
+          surfaceLow: '#170c0e',
+          surface: '#0e080a',
+          surfaceContainer: '#1f1114',
+          surfaceHigh: '#2c181d'
+        },
+        brandIcon: 'swords',
+        modeTag: 'BANKAI TENSA ZANGETSU',
+        audioLabel: 'BAN-KAI!',
+        heroPill: 'REIATSU PRESSURE : IMMENSE SPIRITUAL FORCE',
+        heroFreq: 'ZANPAKUTO RESONANCE : 666.00 THZ',
+        heroPose: 'SENKAIMON GATE : PASSAGE TO SEIREITEI',
+        heroCoords: '/// KARAKURA TOWN // DISTRICT 1',
+        heroModel: '[ SHINIGAMI // HOLLOW HYBRID FUSION ]',
+        heroTitlePrefix: 'ICHIGO : ',
+        heroTitleHighlight: 'TENSA ZANGETSU',
+        heroBio: 'SUBSTITUTE SOUL REAPER REVOLUTION — UNLEASHING JET-BLACK GETSUGA TENSHO, WEBGPU REI-ATSU PARTICLES & LIGHTNING FAST FLASH STEP NAVIGATIONS.',
+        frequencyLabel: 'REIATSU INTENSITY',
+        frequencyTitle: 'KUROI GETSUGA // TENSA ZANGETSU',
+        sfxTag: '[ SHINIGAMI RELEASE FORM ]',
+        sfxText: 'BAN-KAI... GETSUGA!',
+        sfxSub: 'HOLLOW MASK RUPTURE & HIGH-IMPACT CRIMSON BLADE ACCELERATION',
+        engineTelemetry: 'ENGINE: WEBGPU SPIRIT BLADE',
+        fpsTelemetry: 'FLASH STEP LATENCY 0MS',
+        actionPrimary: { text: 'OPEN SENKAIMON GATE', icon: 'gate' },
+        actionSecondary: { text: 'EXECUTE GETSUGA TENSHO', icon: 'cyclone' },
+        specialAction: { text: 'HOLLOW MASK BURST 🔥', icon: 'whatshot' },
+        trajectory: {
+          chapter: 'MULTI-REALM RECONNAISSANCE // SOUL HIGHWAY',
+          substatus: 'SENKAIMON BUTTERFLY ACTIVE',
+          title: '4 SPIRITUAL WORLDS TRAJECTORY',
+          description: 'Spiritual traversal across the four realms of existence. Slash through soul boundaries with jet-black Tensa Zangetsu.',
+          statusIcon: 'swords',
+          statusLabel: 'REI-ATSU SENSOR',
+          statusValue: '4 REALMS TRAVERSED // SEIREITEI BREACHED',
+          floatingIcon: 'colorize',
+          floatingLabel: 'TENSA WAYPOINT',
+          cards: [
+            {
+              sec: 'REALM_01 // KARAKURA TOWN',
+              badge: 'LIVING WORLD',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDjGs1IkPodWl5Nazvg31uwdz_z6_Kx5Jh2oBOPlWWFidDVC59XfPOI3x7nVlUy2igAx0GzKLtP-sdbPrJID87rxkKKWLSbcMadS3GugpSsKl8b-sF3NAPqEYLrpx01ULJP380-MIHmVQzbSiJbneHoMJA7pg8hhJDNhx-BwOvu_Y4YkRK5_oN52KEGPAaVT4FTH4NxslgZfi2-MNM_bO6Bsx1LQSBA7tbvv9U9FOJJqNQ4eM27P6-JWQ',
+              stream: 'HOLLOW DETECTION SCAN',
+              streamIcon: 'radar',
+              title: 'KARAKURA HIGH FLYER',
+              desc: 'Flash step camera movements interpolating through urban rooftops with dynamic motion blur shaders.',
+              tags: ['#SHINIGAMI', '#THREEJS', '#SPEED']
+            },
+            {
+              sec: 'REALM_02 // SOUL SOCIETY & SEIREITEI',
+              badge: 'GOTEI 13',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDHZk1d-EvDIsg_aRkCfQuh1UYQe3BVwPJ4YJ8t08_C0d1hWsxQxpUbFSZvrPOPMbUTAloys0HKLbZCgmGPVjDcRvM6Oy-vo6zc0c4NcHqBtkB4VF2CgWu9c-v65svI1mizu4m1GVgSTo6NMN7TNbpqdMZqgSbNf6qOKPXfuL2qK9dLJg-FydzIaAlePTsCJCr6dagFrARAvVMNi12PQt0qLBp3ZMaZmTQdOqXMHDo5HZdCli04NiQ5A',
+              stream: 'SOKKYOKU HILL HILL',
+              streamIcon: 'shield',
+              title: 'SENBONZAKURA PETAL SYSTEM',
+              desc: 'Two million blade petal particles simulating wind turbulence using custom compute shaders.',
+              tags: ['#WEBGPU', '#PARTICLES', '#SOUL']
+            },
+            {
+              sec: 'REALM_03 // HUECO MUNDO WHITE SANDS',
+              badge: 'LAS NOCHES',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZQFsHCfYuwoS7nt6CzXy-88mw0exqpmTFLBmLcLVwXuisjJvfwbwo2-k-EZHqyQYg3cmvOdIA6Z3F9WGwNgxH1NRTQhTHmssbivJjhlRbqNP1VMprdK-MqE6Dx0Vkkdboa-1rvvtr1_dy9DkEjrzxYkfVAngCyGv-fw7he9d-D5TpM4mKAZfvB1kE1lIfzIiiGwuXT3D9GYJWVurZNmMeZuu1IiAKJF-kw39pnPo_MauJMlbsCfSSyQ',
+              stream: 'CEROBREAK RAY TRACING',
+              streamIcon: 'nightlight',
+              title: 'HUECO MUNDO DESERT HORIZON',
+              desc: 'Endless mineral sand simulation with moonlight refraction and roaring Hollow mask distortion.',
+              tags: ['#CANVAS', '#RAYMARCH', '#HOLLOW']
+            },
+            {
+              sec: 'REALM_04 // DANGAI PRECIPICE WORLD',
+              badge: 'FINAL GETSUGA',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCcWz_InpRXDOon_-E3UFKCC09i6W-U0FqmVqr_zotXrr4LgA2hcWcWhQiz-qGD7N9oEYyaZawyJ4lD2999esSUCZ0BedPqA9k_X5nY3VaOZcWjbUKXmp9NAYC68jLWlhFHnf7uVXgUM-NQ8tdUKILbLXXkQP1ozO3K0j7Tvs6Q8WPPE6xdYogthXSoIKMOxuFjyiTMvQgdqjNU5xhPS1i5O0qgLY8VH3FOPwzIP3dRxoQTnn0R-NCH8A',
+              stream: 'MUGETSU VOID SINGULARITY',
+              streamIcon: 'offline_bolt',
+              title: 'MUGETSU BLACK BLADE',
+              desc: 'Total void annihilation effect tearing through screen space with chromatic aberration post-processing.',
+              tags: ['#GSAP', '#MUGETSU', '#GLSL']
+            }
+          ]
+        },
+        masteryTitle: 'SHINIGAMI & HOLLOW REIATSU MASTERY',
+        masteryItems: [
+          { name: 'BANKAI COMPRESSION', level: '100%', title: 'ASSET SIZE HYPER-COMPRESSION', desc: 'Compressing massive 3D models down to featherlight delivery bundles.', grade: 'BANKAI TIER' },
+          { name: 'GETSUGA TENSHO SLASH', level: '99%', title: 'DYNAMIC SVG/CANVAS CUTTERS', desc: 'Vector slice animations triggered with velocity-accurate gestures.', grade: 'BLACK GETSUGA' },
+          { name: 'FLASH STEP (SHUNPO)', level: '98%', title: 'ROUTE HYDRATION TELEPORT', desc: 'Pre-fetching and instant rendering before the user clicks.', grade: 'SHUNPO MASTER' },
+          { name: 'HOLLOW MASK OVERDRIVE', level: '96.5%', title: 'ERROR HANDLING IMMUNITY', desc: 'Aggressive fallback strategies preventing runtime UI crashes.', grade: 'VAZARD POWER' }
+        ],
+        contact: {
+          icon: 'send',
+          heading: 'SEIREITEI TRANSMISSION DESK [COMMISSIONS]',
+          bio: 'Need a Substitute Soul Reaper to conquer monstrous deadlines and engineer sharp high-performance web products? Transmit Hell Butterfly messenger.',
+          identifierLabel: 'SOUL REAPER / SQUAD CAPTAIN',
+          frequencyLabel: 'HELL BUTTERFLY CARRIER / EMAIL',
+          submitText: 'DISPATCH HELL BUTTERFLY 🦋',
+          submitIcon: 'send',
+          statusMeta: 'AVAILABLE FOR SEIREITEI SPECIAL DISPATCH'
+        },
+        footer: {
+          telemetry: 'REIATSU MONITOR : STABLE // BANKAI FORM SUSTAINED 100%',
+          location: 'SOUL SOCIETY // SEIREITEI // 13 GOTEI BARRACKS'
+        }
+      },
+      naruto: {
+        colors: {
+          primary: '#ff9800',
+          secondary: '#00e5ff',
+          tertiary: '#ffc107',
+          glow: 'rgba(255, 152, 0, 0.4)',
+          primaryContainer: '#e65100',
+          surfaceLowest: '#0b1016',
+          surfaceLow: '#101a24',
+          surface: '#0d151e',
+          surfaceContainer: '#172533',
+          surfaceHigh: '#1f3143'
+        },
+        brandIcon: 'cyclone',
+        modeTag: 'SIX PATHS SAGE MODE',
+        audioLabel: 'RASEN-SHURIKEN!',
+        heroPill: 'NATURAL ENERGY HARMONY : BALANCED 1:1:1',
+        heroFreq: 'CHAKRA FREQUENCY : 888.88 HZ',
+        heroPose: 'SUMMONING TOAD SCROLL : SIGNED IN BLOOD',
+        heroCoords: '/// MT. MYOBOKU // SAGE SANCTUARY',
+        heroModel: '[ SENJUTSU // KURAMA CHAKRA AVATAR ]',
+        heroTitlePrefix: 'NARUTO : ',
+        heroTitleHighlight: 'SIX PATHS SAGE',
+        heroBio: 'SHINOBI WORLD CREATIVE WARRIOR — WEAVING MULTI SHADOW-CLONE REPOSITORIES, NATURAL CHAKRA SHADERS & RASENSHURIKEN HIGH-SPIN INTERFACES.',
+        frequencyLabel: 'SENJUTSU CHAKRA BALANCE',
+        frequencyTitle: 'NINE-TAILS LINK // SAGE OF SIX PATHS',
+        sfxTag: '[ SHINOBI NINJUTSU TELEMETRY ]',
+        sfxText: 'RASEN-SHURIKEN!!',
+        sfxSub: 'SIX PATHS SENJUTSU NATURAL ENERGY HARMONY & SHADOW CLONE PARALLEL',
+        engineTelemetry: 'CHAKRA ENGINE: DUAL-CORE NATURE',
+        fpsTelemetry: 'KURAMA LINK 144 FPS',
+        actionPrimary: { text: 'VISIT SHINOBI VILLAGES', icon: 'terrain' },
+        actionSecondary: { text: 'SUMMON MOUNT MYOBOKU TOAD', icon: 'menu_book' },
+        specialAction: { text: 'RELEASE RASENSHURIKEN 🌀', icon: 'cyclone' },
+        trajectory: {
+          chapter: 'FIVE GREAT SHINOBI NATIONS // SECRET MAP',
+          substatus: 'FLYING THUNDER GOD MARK LOCKED',
+          title: 'HIDDEN VILLAGES TRAJECTORY',
+          description: 'Navigating across the great elemental Shinobi territories. Leap through tree canopies guided by the Sage Summoning Scroll.',
+          statusIcon: 'sports_martial_arts',
+          statusLabel: 'SHINOBI MAP',
+          statusValue: '4 HIDDEN VILLAGES ALLIED // 100%',
+          floatingIcon: 'history_edu',
+          floatingLabel: 'TOAD SCROLL',
+          cards: [
+            {
+              sec: 'VILLAGE_01 // KONOHAGAKURE (HIDDEN LEAF)',
+              badge: 'WILL OF FIRE',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDjGs1IkPodWl5Nazvg31uwdz_z6_Kx5Jh2oBOPlWWFidDVC59XfPOI3x7nVlUy2igAx0GzKLtP-sdbPrJID87rxkKKWLSbcMadS3GugpSsKl8b-sF3NAPqEYLrpx01ULJP380-MIHmVQzbSiJbneHoMJA7pg8hhJDNhx-BwOvu_Y4YkRK5_oN52KEGPAaVT4FTH4NxslgZfi2-MNM_bO6Bsx1LQSBA7tbvv9U9FOJJqNQ4eM27P6-JWQ',
+              stream: 'HOKAGE MONUMENT SCAN',
+              streamIcon: 'landscape',
+              title: 'LEAF VILLAGE MEMORIAL',
+              desc: 'Interactive 3D mountain face with dynamic daylight cycle and falling sakura petal particle vectors.',
+              tags: ['#KONOHA', '#THREEJS', '#CANOPY']
+            },
+            {
+              sec: 'VILLAGE_02 // SUNAGAKURE (HIDDEN SAND)',
+              badge: 'MAGNET RELEASE',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDHZk1d-EvDIsg_aRkCfQuh1UYQe3BVwPJ4YJ8t08_C0d1hWsxQxpUbFSZvrPOPMbUTAloys0HKLbZCgmGPVjDcRvM6Oy-vo6zc0c4NcHqBtkB4VF2CgWu9c-v65svI1mizu4m1GVgSTo6NMN7TNbpqdMZqgSbNf6qOKPXfuL2qK9dLJg-FydzIaAlePTsCJCr6dagFrARAvVMNi12PQt0qLBp3ZMaZmTQdOqXMHDo5HZdCli04NiQ5A',
+              stream: 'SAND TSUNAMI DYNAMICS',
+              streamIcon: 'grain',
+              title: 'GAARA GOLD DUST TIDE',
+              desc: 'GPU particle physics simulating millions of sand granules colliding in real time.',
+              tags: ['#WEBGPU', '#PHYSICS', '#SAND']
+            },
+            {
+              sec: 'VILLAGE_03 // KIRIGAKURE (HIDDEN MIST)',
+              badge: 'SILENT KILLING',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZQFsHCfYuwoS7nt6CzXy-88mw0exqpmTFLBmLcLVwXuisjJvfwbwo2-k-EZHqyQYg3cmvOdIA6Z3F9WGwNgxH1NRTQhTHmssbivJjhlRbqNP1VMprdK-MqE6Dx0Vkkdboa-1rvvtr1_dy9DkEjrzxYkfVAngCyGv-fw7he9d-D5TpM4mKAZfvB1kE1lIfzIiiGwuXT3D9GYJWVurZNmMeZuu1IiAKJF-kw39pnPo_MauJMlbsCfSSyQ',
+              stream: 'VOLUMETRIC FOG DENSITY',
+              streamIcon: 'cloudy_snowing',
+              title: 'MIST SWORD SANCTUM',
+              desc: 'Volumetric Rayleigh scattering simulation recreating the deep mist barrier of the water nation.',
+              tags: ['#VOLUMETRIC', '#FOG', '#SHADER']
+            },
+            {
+              sec: 'VILLAGE_04 // MOUNT MYOBOKU TOAD OIL WATERFALL',
+              badge: 'SENJUTSU FOUNTAIN',
+              img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCcWz_InpRXDOon_-E3UFKCC09i6W-U0FqmVqr_zotXrr4LgA2hcWcWhQiz-qGD7N9oEYyaZawyJ4lD2999esSUCZ0BedPqA9k_X5nY3VaOZcWjbUKXmp9NAYC68jLWlhFHnf7uVXgUM-NQ8tdUKILbLXXkQP1ozO3K0j7Tvs6Q8WPPE6xdYogthXSoIKMOxuFjyiTMvQgdqjNU5xhPS1i5O0qgLY8VH3FOPwzIP3dRxoQTnn0R-NCH8A',
+              stream: 'SAGE CHAKRA RESONANCE',
+              streamIcon: 'spa',
+              title: 'SAGE TOAD WATERFALL',
+              desc: 'Golden chakra fluid simulation with interactive ripple reflections responding to mouse hover.',
+              tags: ['#GSAP', '#SAGE_MODE', '#WATER']
+            }
+          ]
+        },
+        masteryTitle: 'SENJUTSU & NINE-TAILS CHAKRA MASTERY',
+        masteryItems: [
+          { name: 'MULTI SHADOW-CLONE COMPUTE', level: '100%', title: 'PARALLEL ASYNCHRONOUS TASKS', desc: 'Distributing micro-services across infinite worker threads without locking UI.', grade: 'HOKAGE CLASS' },
+          { name: 'SAGE MODE NATURAL ENERGY', level: '99%', title: 'ORGANIC ACCESSIBLE UI/UX', desc: 'Harmonizing high-contrast anime aesthetics with accessible modern standards.', grade: 'PERFECT SAGE' },
+          { name: 'WIND STYLE RASENSHURIKEN', level: '98%', title: 'VORTEX CANVAS ANIMATIONS', desc: 'Microscopic cellular-cutting particle storms spinning at 60,000 RPM.', grade: 'S-RANK KINJUTSU' },
+          { name: 'KURAMA TAILS LINK BUBBLE', level: '97.5%', title: 'PERSISTENT WEBSOCKET MESH', desc: 'Instantaneous multi-user state synchronization and shared canvas rooms.', grade: 'BIJUU LINK' }
+        ],
+        contact: {
+          icon: 'contact_page',
+          heading: 'HOKAGE TOWER TRANSMISSION [NINJA CONTRACTS]',
+          bio: 'Ready to entrust your mission to the future Hokage? Send your ninja summon scroll and let\'s forge the greatest digital artifact.',
+          identifierLabel: 'SHINOBI / VILLAGE EMISSARY',
+          frequencyLabel: 'MESSENGER HAWK CODE / EMAIL',
+          submitText: 'DISPATCH MESSENGER HAWK SCROLL 🦅',
+          submitIcon: 'flutter_dash',
+          statusMeta: 'HOKAGE DESK READY FOR S-RANK MISSIONS'
+        },
+        footer: {
+          telemetry: 'CHAKRA RATIO : 50% SPIRITUAL // 50% PHYSICAL // BALANCED',
+          location: 'FIRE COUNTRY // KONOHAGAKURE // HOKAGE MONUMENT'
+        }
+      }
+    };
+
+    // Helper: System Flash Notification
+    function showNotification(title, desc, icon = 'notifications_active') {
+      const banner = document.getElementById('system-banner');
+      const bTitle = document.getElementById('system-banner-title');
+      const bDesc = document.getElementById('system-banner-desc');
+      const bIcon = document.getElementById('system-banner-icon');
+      if (!banner) return;
+
+      bTitle.textContent = title;
+      bDesc.textContent = desc;
+      bIcon.textContent = icon;
+
+      banner.classList.remove('hidden', 'animate-system-alert');
+      void banner.offsetWidth; // trigger reflow
+      banner.classList.add('flex', 'animate-system-alert');
+
+      setTimeout(() => {
+        banner.classList.remove('flex', 'animate-system-alert');
+        banner.classList.add('hidden');
+      }, 2300);
+    }
+
+    // Render Timeline Cards dynamically with strict Left/Right Alternating Layout
+    function renderTimeline(realmData) {
+      const container = document.getElementById('timeline-cards-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const t = realmData.trajectory;
+      const themeSec = realmData.colors.secondary;
+      const themePri = realmData.colors.primary;
+      const themeTer = realmData.colors.tertiary;
+
+      t.cards.forEach((card, idx) => {
+        const isEven = idx % 2 === 0; // Card 0: Left, Card 1: Right, Card 2: Left, Card 3: Right
+        const cardWrapper = document.createElement('div');
+        cardWrapper.className = 'relative flex flex-col md:flex-row items-center w-full';
+
+        const activeBorderCol = idx === 0 ? 'border-secondary/70' : idx === 1 ? 'border-primary/70' : idx === 2 ? 'border-tertiary/70' : 'border-secondary/70';
+        const activeHoverText = idx === 0 ? 'group-hover:text-secondary' : idx === 1 ? 'group-hover:text-primary' : idx === 2 ? 'group-hover:text-tertiary' : 'group-hover:text-secondary';
+        const activePinBg = idx === 0 ? 'bg-secondary' : idx === 1 ? 'bg-primary' : idx === 2 ? 'bg-tertiary' : 'bg-secondary';
+        const activeTagColor = idx === 1 ? 'text-primary' : idx === 2 ? 'text-tertiary' : 'text-secondary';
+
+        const cardContentHtml = `
+          <div class="group bg-surface-container-low hover:bg-surface-container p-5 border border-surface-container-high hover:${activeBorderCol} transition-all duration-300 shadow-xl relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="typo-tags ${activeTagColor} uppercase font-bold tracking-widest font-mono">${card.sec}</span>
+              <span class="px-2 py-0.5 bg-surface-container-high typo-tags text-on-surface-variant uppercase">${card.badge}</span>
+            </div>
+            <div class="relative w-full h-48 mb-4 overflow-hidden bg-surface-container-lowest border border-outline-variant/30">
+              <img alt="${card.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="${card.img}"/>
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+              <div class="absolute bottom-2 left-2 flex items-center gap-1.5 bg-surface-container-lowest/80 px-2 py-1 ${activeTagColor} typo-tags">
+                <span class="material-symbols-outlined text-[14px]">${card.streamIcon}</span>
+                <span>${card.stream}</span>
+              </div>
+            </div>
+            <h3 class="typo-proj-title uppercase text-on-surface ${activeHoverText} transition-colors">
+              ${card.title}
+            </h3>
+            <p class="typo-body text-on-surface-variant my-2">
+              ${card.desc}
+            </p>
+            <div class="pt-3 border-t border-surface-container-high/60 flex flex-wrap items-center gap-2">
+              ${card.tags.map(tag => `<span class="typo-tags px-2 py-1 bg-surface-container-high text-on-surface-variant">${tag}</span>`).join('')}
+              <a class="ml-auto w-8 h-8 bg-surface-container-high group-hover:bg-secondary group-hover:text-on-secondary flex items-center justify-center transition-colors" href="#">
+                <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+              </a>
+            </div>
+          </div>
+        `;
+
+        if (isEven) {
+          // Left card
+          cardWrapper.innerHTML = `
+            <div class="w-full md:w-1/2 md:pr-10 pl-10 md:pl-0">
+              ${cardContentHtml}
+            </div>
+            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full ${activePinBg} border-4 border-surface shadow-[0_0_12px_currentColor] items-center justify-center"></div>
+            <div class="hidden md:block w-1/2"></div>
+          `;
+        } else {
+          // Right card
+          cardWrapper.innerHTML = `
+            <div class="hidden md:block w-1/2"></div>
+            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full ${activePinBg} border-4 border-surface shadow-[0_0_12px_currentColor] items-center justify-center"></div>
+            <div class="w-full md:w-1/2 md:pl-10 pl-10 md:pr-0">
+              ${cardContentHtml}
+            </div>
+          `;
+        }
+
+        container.appendChild(cardWrapper);
+      });
+    }
+
+    // Render Mastery Marquee dynamic cards
+    function renderMastery(realmData) {
+      const track = document.getElementById('mastery-marquee-track');
+      if (!track) return;
+      track.innerHTML = '';
+
+      const items = realmData.masteryItems;
+      const combined = [...items, ...items]; // clone for infinite marquee loop
+
+      combined.forEach((item, idx) => {
+        const isClone = idx >= items.length;
+        const colClass = idx % 3 === 0 ? 'text-primary' : idx % 3 === 1 ? 'text-secondary' : 'text-tertiary';
+        const barBg = idx % 3 === 0 ? 'bg-primary' : idx % 3 === 1 ? 'bg-secondary' : 'bg-tertiary';
+        const borderHover = idx % 3 === 0 ? 'hover:border-primary/60' : idx % 3 === 1 ? 'hover:border-secondary/60' : 'hover:border-tertiary/60';
+
+        const card = document.createElement('div');
+        if (isClone) card.setAttribute('aria-hidden', 'true');
+        card.className = `w-80 shrink-0 bg-surface-container-low border border-surface-container-high ${borderHover} p-5 shadow-lg flex flex-col justify-between transition-colors`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="typo-tags text-outline uppercase font-mono">${item.name}</span>
+              <span class="font-display font-black text-xl ${colClass}">${item.level}</span>
+            </div>
+            <h4 class="typo-proj-title uppercase text-on-surface">${item.title}</h4>
+            <p class="typo-body text-on-surface-variant mt-2">${item.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-surface-container-high">
+            <div class="w-full bg-surface-container-highest h-1.5 overflow-hidden">
+              <div class="${barBg} h-full" style="width: ${item.level}"></div>
+            </div>
+            <span class="typo-tags ${colClass} uppercase block mt-1.5 font-bold font-mono">GRADE: ${item.grade}</span>
+          </div>
+        `;
+        track.appendChild(card);
+      });
+    }
+
+    // Activate Selected Multiverse Realm
+    function activateRealm(realmKey) {
+      const data = REALM_DATA[realmKey];
+      if (!data) return;
+
+      const root = document.documentElement;
+      const colors = data.colors;
+
+      root.style.setProperty('--theme-primary', colors.primary);
+      root.style.setProperty('--theme-secondary', colors.secondary);
+      root.style.setProperty('--theme-tertiary', colors.tertiary);
+      root.style.setProperty('--theme-glow', colors.glow);
+      root.style.setProperty('--theme-primary-container', colors.primaryContainer);
+      root.style.setProperty('--bg-surface', colors.surface);
+      root.style.setProperty('--bg-surface-lowest', colors.surfaceLowest);
+      root.style.setProperty('--bg-surface-low', colors.surfaceLow);
+      root.style.setProperty('--bg-surface-container', colors.surfaceContainer);
+      root.style.setProperty('--bg-surface-high', colors.surfaceHigh);
+
+      // Header Brand Updates
+      const brandIcon = document.getElementById('brand-icon');
+      if (brandIcon) brandIcon.textContent = data.brandIcon;
+      const navMode = document.getElementById('navbar-hero-mode');
+      if (navMode) navMode.textContent = data.modeTag;
+      const audioLabel = document.getElementById('audio-btn-label');
+      if (audioLabel) audioLabel.textContent = data.audioLabel;
+
+      // Hero Telemetry & Title
+      document.getElementById('hero-pill-text').textContent = data.heroPill;
+      document.getElementById('hero-freq-text').textContent = data.heroFreq;
+      document.getElementById('hero-pose-text').textContent = data.heroPose;
+      document.getElementById('hero-coords-text').textContent = data.heroCoords;
+      document.getElementById('hero-model-tag').textContent = data.heroModel;
+      document.getElementById('hero-full-title').innerHTML = `${data.heroTitlePrefix}<span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary via-primary to-tertiary" id="hero-liberation-text">${data.heroTitleHighlight}</span>`;
+      document.getElementById('hero-bio-desc').textContent = data.heroBio;
+
+      // Hero Controls & SFX
+      document.getElementById('hero-frequency-label').textContent = data.frequencyLabel;
+      document.getElementById('hero-frequency-title').textContent = data.frequencyTitle;
+      document.getElementById('sfx-panel-tag').textContent = data.sfxTag;
+      document.getElementById('sfx-badge-text').textContent = data.sfxText;
+      document.getElementById('sfx-badge-sub').textContent = data.sfxSub;
+      document.getElementById('engine-telemetry-text').textContent = data.engineTelemetry;
+      document.getElementById('fps-telemetry-text').textContent = data.fpsTelemetry;
+
+      // Primary & Secondary Hero Buttons
+      const btnPri = document.getElementById('hero-action-primary');
+      const btnPriText = document.getElementById('hero-action-primary-text');
+      const btnPriIcon = document.getElementById('hero-action-primary-icon');
+      btnPriText.textContent = data.actionPrimary.text;
+      btnPriIcon.textContent = data.actionPrimary.icon;
+
+      const btnSecText = document.getElementById('hero-action-secondary-text');
+      const btnSecIcon = document.getElementById('hero-action-secondary-icon');
+      btnSecText.textContent = data.actionSecondary.text;
+      btnSecIcon.textContent = data.actionSecondary.icon;
+
+      // Special Hero Action Button (Solo Leveling / Goku charging / etc)
+      const specialBtn = document.getElementById('hero-action-special');
+      if (data.specialAction) {
+        specialBtn.classList.remove('hidden');
+        specialBtn.classList.add('flex');
+        document.getElementById('hero-action-special-text').textContent = data.specialAction.text;
+        document.getElementById('hero-action-special-icon').textContent = data.specialAction.icon;
+      } else {
+        specialBtn.classList.add('hidden');
+        specialBtn.classList.remove('flex');
+      }
+
+      // Vertical Trajectory Section
+      const traj = data.trajectory;
+      document.getElementById('trajectory-chapter-badge').textContent = traj.chapter;
+      document.getElementById('trajectory-substatus').textContent = traj.substatus;
+      document.getElementById('trajectory-main-heading').textContent = traj.title;
+      document.getElementById('trajectory-description').textContent = traj.description;
+      document.getElementById('trajectory-status-icon').textContent = traj.statusIcon;
+      document.getElementById('trajectory-status-label').textContent = traj.statusLabel;
+      document.getElementById('trajectory-status-value').textContent = traj.statusValue;
+      document.getElementById('trajectory-floating-icon').textContent = traj.floatingIcon;
+      document.getElementById('trajectory-floating-label').textContent = traj.floatingLabel;
+
+      // Render Cards & Mastery
+      renderTimeline(data);
+      renderMastery(data);
+
+      // Contact Form Section
+      const c = data.contact;
+      document.getElementById('contact-panel-icon').textContent = c.icon;
+      document.getElementById('contact-panel-heading').textContent = c.heading;
+      document.getElementById('contact-panel-bio').textContent = c.bio;
+      document.getElementById('contact-status-meta').textContent = c.statusMeta;
+      document.getElementById('form-identifier-label').textContent = c.identifierLabel;
+      document.getElementById('form-frequency-label').textContent = c.frequencyLabel;
+      document.getElementById('form-submit-text').textContent = c.submitText;
+      document.getElementById('form-submit-icon').textContent = c.submitIcon;
+
+      // Footer
+      document.getElementById('footer-telemetry').textContent = data.footer.telemetry;
+      document.getElementById('footer-location').textContent = data.footer.location;
+
+      // Update Switcher Button active styling
+      document.querySelectorAll('.realm-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-realm') === realmKey;
+        const statusBadge = btn.querySelector('.badge-status');
+        if (isCurrent) {
+          btn.classList.add('bg-surface-container', 'border-2', 'shadow-lg');
+          btn.classList.remove('bg-surface-container-low', 'opacity-80', 'border');
+          btn.style.borderColor = colors.secondary;
+          if (statusBadge) {
+            statusBadge.textContent = '[ACTIVE]';
+            statusBadge.style.color = colors.secondary;
+          }
+        } else {
+          btn.classList.remove('bg-surface-container', 'border-2', 'shadow-lg');
+          btn.classList.add('bg-surface-container-low', 'opacity-80', 'border');
+          btn.style.borderColor = '';
+          if (statusBadge) {
+            statusBadge.textContent = '[STANDBY]';
+            statusBadge.style.color = '';
+          }
+        }
+      });
+
+      // Notify User
+      showNotification(`REALM ENGAGED: ${data.heroTitleHighlight}`, `${data.sfxText} // Protocol Re-calibrated.`);
+    }
+
+    // Initialize Switcher Event Listeners
+    document.querySelectorAll('.realm-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const realm = btn.getAttribute('data-realm');
+        activateRealm(realm);
+      });
+    });
+
+    // Interactive Hero Buttons Triggering Custom Realm Actions
+    const heroBtnPrimary = document.getElementById('hero-action-primary');
+    heroBtnPrimary.addEventListener('click', () => {
+      const activeBtn = document.querySelector('.realm-btn.bg-surface-container');
+      const realm = activeBtn ? activeBtn.getAttribute('data-realm') : 'luffy';
+
+      if (realm === 'jinwoo') {
+        showNotification('S-RANK GATE BREACHED!', 'Entering Demon Castle Floor 100 with Shadow Commanders.', 'door_sliding');
+      } else if (realm === 'goku') {
+        showNotification('INSTANT TRANSMISSION!', 'Teleported to Beerus Sacred World. Ki level overflowing.', 'flare');
+      } else if (realm === 'ichigo') {
+        showNotification('SENKAIMON PASSAGE UNLOCKED!', 'Passing through the Precipice World toward Seireitei.', 'swords');
+      } else if (realm === 'naruto') {
+        showNotification('LEAF VILLAGE TOAD SUMMON!', 'Gamabunta summoned! Flying Thunder God seal engaged.', 'terrain');
+      } else {
+        showNotification('THOUSAND SUNNY COUPE DE BURST!', 'Sailing 1 km through the sky toward Laugh Tale!', 'sailing');
+      }
+    });
+
+    const heroBtnSecondary = document.getElementById('hero-action-secondary');
+    heroBtnSecondary.addEventListener('click', () => {
+      const activeBtn = document.querySelector('.realm-btn.bg-surface-container');
+      const realm = activeBtn ? activeBtn.getAttribute('data-realm') : 'luffy';
+
+      if (realm === 'jinwoo') {
+        showNotification('SHADOW SUMMON: 일어나라 (ARISE)', '130,000 Shadow Soldiers extracted from the darkness!', 'groups');
+      } else if (realm === 'goku') {
+        showNotification('TELEPATHIC KI SIGNAL', 'Sacred Kai received transmission across galaxies.', 'psychology');
+      } else if (realm === 'ichigo') {
+        showNotification('GETSUGA TENSHO!', 'Jet-black blade aura unleashed. Piercing spiritual armor.', 'cyclone');
+      } else if (realm === 'naruto') {
+        showNotification('SAGE MODE SENJUTSU BALANCE', 'Natural energy stabilized. Toad Sage eyelids glowing orange.', 'spa');
+      } else {
+        showNotification('DEN DEN MUSHI ACTIVATED', 'Puru-puru-puru... Gacha! Line connected to Heart Pirates.', 'ring_volume');
+      }
+    });
+
+    // Special Level Up / Ki Pulse Trigger
+    const heroBtnSpecial = document.getElementById('hero-action-special');
+    heroBtnSpecial.addEventListener('click', () => {
+      currentHunterLevel++;
+      strengthStat += 4;
+      agilityStat += 3;
+      const activeBtn = document.querySelector('.realm-btn.bg-surface-container');
+      const realm = activeBtn ? activeBtn.getAttribute('data-realm') : 'jinwoo';
+
+      if (realm === 'jinwoo') {
+        heroBtnSpecial.querySelector('span:nth-child(2)').textContent = `LEVEL UP [LVL ${currentHunterLevel}]`;
+        document.getElementById('footer-telemetry').textContent = `HUNTER STATS : STR ${strengthStat} // AGI ${agilityStat} // INT 350 // PER 300`;
+        showNotification(`LEVEL UP COMPLETED! [LVL ${currentHunterLevel}]`, `Strength boosted to ${strengthStat}. Agility boosted to ${agilityStat}.`, 'upgrade');
+      } else if (realm === 'goku') {
+        showNotification('GOD KI PULSE CHARGED!', 'Kamehameha energy focused to maximum density 100%.', 'bolt');
+      } else if (realm === 'ichigo') {
+        showNotification('HOLLOW MASK RUPTURED!', 'Reiatsu multiplied by 10x with crimson horn manifestation.', 'whatshot');
+      } else if (realm === 'naruto') {
+        showNotification('RASENSHURIKEN READY!', 'Wind chakra vortex spinning with cellular precision.', 'cyclone');
+      }
+    });
+
+    // Audio SFX Trigger Button with Realm-Specific Cry
+    const audioBtn = document.getElementById('audio-fx-btn');
+    if (audioBtn) {
+      audioBtn.addEventListener('click', () => {
+        const icon = audioBtn.querySelector('#audio-btn-icon');
+        const activeBtn = document.querySelector('.realm-btn.bg-surface-container');
+        const realm = activeBtn ? activeBtn.getAttribute('data-realm') : 'luffy';
+        const currentData = REALM_DATA[realm];
+
+        if (icon) icon.textContent = 'volume_up';
+        audioBtn.classList.add('border-secondary', 'text-secondary');
+
+        showNotification(`${currentData.sfxText}`, currentData.sfxSub, 'graphic_eq');
+
+        setTimeout(() => {
+          if (icon) icon.textContent = 'graphic_eq';
+          audioBtn.classList.remove('border-secondary', 'text-secondary');
+        }, 1400);
+      });
+    }
+
+    // Light / Dark Theme Simulation
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    const themeIcon = document.getElementById('theme-icon');
+    let isDark = true;
+    if (themeBtn && themeIcon) {
+      themeBtn.addEventListener('click', () => {
+        isDark = !isDark;
+        if (!isDark) {
+          document.documentElement.classList.remove('dark');
+          themeIcon.textContent = 'light_mode';
+          document.documentElement.style.setProperty('--bg-surface', '#f4f6fa');
+          document.documentElement.style.setProperty('--bg-surface-lowest', '#ffffff');
+          document.documentElement.style.setProperty('--bg-surface-low', '#eaedf4');
+          document.documentElement.style.setProperty('--bg-surface-container', '#dfe4f0');
+          document.documentElement.style.setProperty('--bg-surface-high', '#cfd6e6');
+          document.body.classList.remove('text-on-surface');
+          document.body.classList.add('text-slate-900');
+        } else {
+          document.documentElement.classList.add('dark');
+          themeIcon.textContent = 'dark_mode';
+          document.body.classList.remove('text-slate-900');
+          document.body.classList.add('text-on-surface');
+          const activeBtn = document.querySelector('.realm-btn.bg-surface-container');
+          activateRealm(activeBtn ? activeBtn.getAttribute('data-realm') : 'luffy');
+        }
+      });
+    }
+
+    // Boot default Luffy Gear 5 realm on initial load
+    activateRealm('luffy');
+  </script>
+</body></html>

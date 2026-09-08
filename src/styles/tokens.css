@@ -1,0 +1,201 @@
+/* Tactical HUD Anime Design Tokens & Theme Palettes */
+
+:root {
+  /* Common typography */
+  --font-display: 'Anybody', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Layout Spacing */
+  --space-2xs: 0.125rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --space-4xl: 6rem;
+
+  /* Default (Luffy // Gear 5 Sun God Nika) */
+  --theme-name: 'Gear 5 Liberation';
+  --bg: #080d1a;
+  --surface: #0e1320;
+  --surface-container-low: #131a29;
+  --surface-container: #1a2235;
+  --surface-container-high: #242e47;
+  --surface-container-highest: #313d5c;
+  --on-surface: #dee2f5;
+  --on-surface-variant: #9aa5c4;
+  --outline: #3d4a6b;
+  --outline-variant: #252e44;
+  
+  --primary: #faabff;
+  --primary-container: #e446ff;
+  --on-primary: #3d0049;
+  --secondary: #ffd13b;
+  --secondary-container: #d0a600;
+  --on-secondary: #2b2000;
+  --tertiary: #7ad0ff;
+  --on-tertiary: #002d40;
+  --error: #ff4560;
+  
+  --hud-glow: rgba(250, 171, 255, 0.4);
+  --accent-glow: rgba(255, 209, 59, 0.4);
+  --hard-shadow: 4px 4px 0px #e446ff;
+  --hard-shadow-alt: 4px 4px 0px #ffd13b;
+}
+
+/* 1. LUFFY // GEAR 5 SUN GOD NIKA */
+[data-theme="luffy"] {
+  --theme-name: 'Gear 5 Liberation';
+  --bg: #080d1a;
+  --surface: #0e1320;
+  --surface-container-low: #131a29;
+  --surface-container: #1a2235;
+  --surface-container-high: #242e47;
+  --surface-container-highest: #313d5c;
+  --on-surface: #dee2f5;
+  --on-surface-variant: #9aa5c4;
+  --outline: #3d4a6b;
+  --outline-variant: #252e44;
+  
+  --primary: #faabff;
+  --primary-container: #e446ff;
+  --on-primary: #3d0049;
+  --secondary: #ffd13b;
+  --secondary-container: #d0a600;
+  --on-secondary: #2b2000;
+  --tertiary: #7ad0ff;
+  --on-tertiary: #002d40;
+  --error: #ff4560;
+  
+  --hud-glow: rgba(250, 171, 255, 0.4);
+  --accent-glow: rgba(255, 209, 59, 0.4);
+  --hard-shadow: 4px 4px 0px #e446ff;
+  --hard-shadow-alt: 4px 4px 0px #ffd13b;
+}
+
+/* 2. ICHIGO // BANKAI HOLLOWIFICATION */
+[data-theme="ichigo"] {
+  --theme-name: 'Bankai Hollowification';
+  --bg: #07090e;
+  --surface: #0e111a;
+  --surface-container-low: #151926;
+  --surface-container: #1d2233;
+  --surface-container-high: #272e44;
+  --surface-container-highest: #363f5c;
+  --on-surface: #f1f3fa;
+  --on-surface-variant: #adb5cf;
+  --outline: #4d232c;
+  --outline-variant: #2d1820;
+  
+  --primary: #ff1744;
+  --primary-container: #d50000;
+  --on-primary: #ffffff;
+  --secondary: #e446ff;
+  --secondary-container: #a200bb;
+  --on-secondary: #ffffff;
+  --tertiary: #eec12a;
+  --on-tertiary: #2e2400;
+  --error: #ff1744;
+  
+  --hud-glow: rgba(255, 23, 68, 0.4);
+  --accent-glow: rgba(228, 70, 255, 0.4);
+  --hard-shadow: 4px 4px 0px #eec12a;
+  --hard-shadow-alt: 4px 4px 0px #ff1744;
+}
+
+/* 3. NARUTO // SAGE MODE SENJUTSU */
+[data-theme="naruto"] {
+  --theme-name: 'Sage Mode Senjutsu';
+  --bg: #0a0e13;
+  --surface: #10161f;
+  --surface-container-low: #17202c;
+  --surface-container: #1e2a3a;
+  --surface-container-high: #28374b;
+  --surface-container-highest: #374b65;
+  --on-surface: #f3f6fa;
+  --on-surface-variant: #a2b4cb;
+  --outline: #4f3b25;
+  --outline-variant: #302417;
+  
+  --primary: #ff7300;
+  --primary-container: #ff9100;
+  --on-primary: #1e0900;
+  --secondary: #ffd600;
+  --secondary-container: #c6a700;
+  --on-secondary: #2b2400;
+  --tertiary: #00e5ff;
+  --on-tertiary: #002e33;
+  --error: #ff3d00;
+  
+  --hud-glow: rgba(255, 115, 0, 0.4);
+  --accent-glow: rgba(255, 214, 0, 0.4);
+  --hard-shadow: 4px 4px 0px #ffd600;
+  --hard-shadow-alt: 4px 4px 0px #00e5ff;
+}
+
+/* 4. SUNG JIN-WOO // SHADOW MONARCH ARISE */
+[data-theme="jinwoo"] {
+  --theme-name: 'Shadow Monarch Arise';
+  --bg: #06060c;
+  --surface: #0c0c17;
+  --surface-container-low: #141424;
+  --surface-container: #1d1c33;
+  --surface-container-high: #282745;
+  --surface-container-highest: #38365e;
+  --on-surface: #f0edff;
+  --on-surface-variant: #aba7cc;
+  --outline: #382c59;
+  --outline-variant: #231b38;
+  
+  --primary: #a855f7;
+  --primary-container: #7e22ce;
+  --on-primary: #ffffff;
+  --secondary: #06b6d4;
+  --secondary-container: #0891b2;
+  --on-secondary: #022730;
+  --tertiary: #c084fc;
+  --on-tertiary: #2e094f;
+  --error: #ef4444;
+  
+  --hud-glow: rgba(168, 85, 247, 0.4);
+  --accent-glow: rgba(6, 182, 212, 0.4);
+  --hard-shadow: 4px 4px 0px #06b6d4;
+  --hard-shadow-alt: 4px 4px 0px #a855f7;
+}
+
+/* 5. GOKU // ULTRA INSTINCT AUTONOMOUS KI */
+[data-theme="goku"] {
+  --theme-name: 'Ultra Instinct Divine Ki';
+  --bg: #060912;
+  --surface: #0b1120;
+  --surface-container-low: #121b30;
+  --surface-container: #1a2642;
+  --surface-container-high: #243457;
+  --surface-container-highest: #334875;
+  --on-surface: #f8fafc;
+  --on-surface-variant: #a9bad4;
+  --outline: #273e66;
+  --outline-variant: #182845;
+  
+  --primary: #ffffff;
+  --primary-container: #e2e8f0;
+  --on-primary: #0b1120;
+  --secondary: #38bdf8;
+  --secondary-container: #0284c7;
+  --on-secondary: #03253b;
+  --tertiary: #f59e0b;
+  --on-tertiary: #311e00;
+  --error: #ef4444;
+  
+  --hud-glow: rgba(255, 255, 255, 0.4);
+  --accent-glow: rgba(56, 189, 248, 0.4);
+  --hard-shadow: 4px 4px 0px #38bdf8;
+  --hard-shadow-alt: 4px 4px 0px #f59e0b;
+}
+
+/* Strict Zero-Radius Enforcement as mandated by DESIGN.md */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
