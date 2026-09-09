@@ -54,19 +54,31 @@ export default function TransmitterTerminal({ currentRealm, onSubmitSuccess }) {
 
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-3 p-3 bg-surface-container border border-surface-container-high">
-                <span className="material-symbols-outlined text-tertiary">hub</span>
+                <span className="material-symbols-outlined text-tertiary">mail</span>
                 <div className="flex flex-col">
-                  <span className="typo-tags text-outline uppercase font-mono">FREQUENCY CODE</span>
-                  <span className="typo-meta text-on-surface font-bold">WARRIOR@LIBERATION.STUDIO</span>
+                  <span className="typo-tags text-outline uppercase font-mono">DIRECT EMAIL</span>
+                  <a className="typo-meta text-on-surface font-bold text-inherit hover:text-secondary transition-colors" href="mailto:hemantthakur2908@gmail.com">
+                    hemantthakur2908@gmail.com
+                  </a>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 p-3 bg-surface-container border border-surface-container-high">
-                <span className="material-symbols-outlined text-secondary" id="contact-status-icon">encrypted</span>
+                <span className="material-symbols-outlined text-secondary">phone_iphone</span>
                 <div className="flex flex-col">
-                  <span className="typo-tags text-outline uppercase font-mono">COMMISSION STATUS</span>
+                  <span className="typo-tags text-outline uppercase font-mono">PHONE &amp; WHATSAPP</span>
+                  <a className="typo-meta text-on-surface font-bold text-inherit hover:text-secondary transition-colors" href="tel:+917300574040">
+                    +91 7300574040
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 p-3 bg-surface-container border border-surface-container-high">
+                <span className="material-symbols-outlined text-secondary" id="contact-status-icon">verified_user</span>
+                <div className="flex flex-col">
+                  <span className="typo-tags text-outline uppercase font-mono">CURRENT ROLE &amp; LOCATION</span>
                   <span className="typo-meta text-secondary font-bold" id="contact-status-meta">
-                    {c.statusMeta}
+                    Lloyds Technology Centre (Mathura &amp; Agra, UP)
                   </span>
                 </div>
               </div>
@@ -84,7 +96,7 @@ export default function TransmitterTerminal({ currentRealm, onSubmitSuccess }) {
                   </label>
                   <input 
                     className="bg-surface-container-lowest border border-outline-variant/40 px-3.5 py-2.5 typo-meta text-on-surface placeholder:text-on-surface-variant/40 focus:border-secondary focus:ring-0 outline-none transition-colors" 
-                    placeholder="Trafalgar Law // Heart Pirates" 
+                    placeholder="Engineering Leader / Team" 
                     required 
                     type="text"
                     value={formData.identifier}
@@ -98,7 +110,7 @@ export default function TransmitterTerminal({ currentRealm, onSubmitSuccess }) {
                   </label>
                   <input 
                     className="bg-surface-container-lowest border border-outline-variant/40 px-3.5 py-2.5 typo-meta text-on-surface placeholder:text-on-surface-variant/40 focus:border-tertiary focus:ring-0 outline-none transition-colors" 
-                    placeholder="captain@heart-pirates.org" 
+                    placeholder="contact@company.com" 
                     required 
                     type="email"
                     value={formData.frequency}
@@ -109,27 +121,28 @@ export default function TransmitterTerminal({ currentRealm, onSubmitSuccess }) {
 
               <div className="flex flex-col gap-1.5">
                 <label className="typo-tags text-outline uppercase font-mono font-bold">
-                  VOYAGE OBJECTIVE (PROJECT SCOPE)
+                  PROJECT / INQUIRY TYPE
                 </label>
                 <select 
                   className="bg-surface-container-lowest border border-outline-variant/40 px-3.5 py-2.5 typo-meta text-on-surface focus:border-secondary focus:ring-0 outline-none transition-colors cursor-pointer"
                   value={formData.objective}
                   onChange={(e) => setFormData({ ...formData, objective: e.target.value })}
                 >
-                  <option value="webgl">Realtime 3D WebGL Website</option>
-                  <option value="direction">Interactive Creative Direction</option>
-                  <option value="shaders">Custom Shaders &amp; Physics</option>
-                  <option value="full">Full Multiverse Digital Expedition</option>
+                  <option value="engineering">Enterprise Microservices (Java / Spring Boot)</option>
+                  <option value="cloud">Cloud &amp; CI/CD Pipelines (GCP / Harness / Docker)</option>
+                  <option value="security">Backend Security &amp; Auth (JWT / RBAC / Devify)</option>
+                  <option value="fulltime">Full-Time Software Engineering Role</option>
+                  <option value="general">Technical Discussion &amp; Networking</option>
                 </select>
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label className="typo-tags text-primary uppercase font-mono font-bold">
-                  PROJECT INTEL / SCOPE BRIEF
+                  MESSAGE / PROJECT OVERVIEW
                 </label>
                 <textarea 
                   className="bg-surface-container-lowest border border-outline-variant/40 px-3.5 py-2.5 typo-meta text-on-surface placeholder:text-on-surface-variant/40 focus:border-primary focus:ring-0 outline-none transition-colors resize-none" 
-                  placeholder="Describe your project timeline, technical constraints, visual ambitions, and conqueror's level..." 
+                  placeholder="Describe your team, role, technical requirements, or collaboration idea..." 
                   required 
                   rows={4}
                   value={formData.intel}

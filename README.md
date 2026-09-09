@@ -1,6 +1,6 @@
-# ⚡ ZereFF // Multi-Realm Anime Interactive Portfolio
+# ⚡ Hemant Sikarwar // Multi-Realm Interactive Portfolio
 
-A tactical HUD, zero-radius interactive portfolio featuring 5 switchable anime combat realms built with **React 18**, **Vite**, **WebGL Shaders**, and real-time **Web Audio API** sound synthesis.
+Interactive portfolio of **Hemant Sikarwar**, Software Engineer at Lloyds Technology Centre specializing in Java, Spring Boot, Microservices, and Cloud Engineering across 5 switchable anime combat realms built with **React 18**, **Vite**, **WebGL Shaders**, and real-time **Web Audio API** sound synthesis.
 
 [![React](https://img.shields.io/badge/React-18-blue.svg)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-5.4-purple.svg)](https://vitejs.dev/)
@@ -114,4 +114,4 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
-© 2026 ZereFF // Kaizo Senshi Studio. Built with ❤️ for anime and web engineering fans.
+© 2026 Hemant Sikarwar // Software Engineer. Built with ❤️ for engineering excellence and anime fans.

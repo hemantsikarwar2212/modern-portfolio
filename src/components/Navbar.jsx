@@ -17,8 +17,8 @@ export default function Navbar({ currentRealm, isDark, isPlaying, isAudioActive,
                 {currentRealm.brandIcon}
               </span>
             </div>
-            <span className="font-display font-bold text-xl tracking-wider text-on-surface group-hover:text-secondary transition-colors">
-              ZereFF
+            <span className="font-display font-bold text-xl tracking-wider text-on-surface group-hover:text-secondary transition-colors" title="Hemant Sikarwar">
+              Hemant Sikarwar
             </span>
           </a>
           
@@ -31,21 +31,25 @@ export default function Navbar({ currentRealm, isDark, isPlaying, isAudioActive,
           </div>
         </div>
 
-        {/* Center Links: Projects, guestbook, Services, contact, Resume */}
+        {/* Center Links: Projects, Experience, Skills, Contact, Resume */}
         <nav className="hidden md:flex items-center gap-1 lg:gap-2">
           <a className="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all typo-tags text-inherit text-decoration-none" href="#grand-line-voyage">
             Projects
           </a>
-          <a className="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all typo-tags text-inherit text-decoration-none" href="#guestbook">
-            guestbook
+          <a className="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all typo-tags text-inherit text-decoration-none" href="#grand-line-voyage">
+            Experience
           </a>
           <a className="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all typo-tags text-inherit text-decoration-none" href="#mastery-matrix">
-            Services
+            Skills
           </a>
           <a className="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all typo-tags text-inherit text-decoration-none" href="#transponder-snail">
-            contact
+            Contact
           </a>
-          <a className="px-3 py-1.5 rounded-md text-secondary border border-secondary/30 hover:bg-secondary/10 transition-all typo-tags font-semibold text-inherit text-decoration-none" href="#resume">
+          <a 
+            className="px-3 py-1.5 rounded-md text-secondary border border-secondary/30 hover:bg-secondary/10 transition-all typo-tags font-semibold text-inherit text-decoration-none" 
+            href="#transponder-snail"
+            title="Resume Details & Contact"
+          >
             Resume ↗
           </a>
         </nav>
