@@ -10,6 +10,7 @@ import RealmSelector from './components/RealmSelector';
 import MasteryMarquee from './components/MasteryMarquee';
 import TechStackCloud from './components/TechStackCloud';
 import TransmitterTerminal from './components/TransmitterTerminal';
+import GithubActivitySection from './components/GithubActivitySection';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -237,6 +238,11 @@ export default function App() {
         <TransmitterTerminal
           currentRealm={currentRealm}
           onSubmitSuccess={showNotification}
+        />
+
+        {/* 7. GitHub Repository Telemetry // RepoBeats Section */}
+        <GithubActivitySection
+          currentRealm={currentRealm}
         />
 
       </main>
