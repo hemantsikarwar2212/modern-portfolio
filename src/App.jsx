@@ -12,8 +12,22 @@ import TechStackCloud from './components/TechStackCloud';
 import TransmitterTerminal from './components/TransmitterTerminal';
 import GithubActivitySection from './components/GithubActivitySection';
 import Footer from './components/Footer';
+import GatewayPortal from './components/GatewayPortal';
+import ProfessionalPortfolio from './components/ProfessionalPortfolio';
+import ExperienceSwitcherPill from './components/ExperienceSwitcherPill';
 
 export default function App() {
+  const [activeView, setActiveView] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const urlView = params.get('view');
+      if (urlView === 'professional' || urlView === 'cool' || urlView === 'portal') {
+        return urlView;
+      }
+      return sessionStorage.getItem('portfolio_view') || 'portal';
+    }
+    return 'portal';
+  });
   const [realmKey, setRealmKey] = useState('luffy');
   const [isDark, setIsDark] = useState(true);
   const [hunterLevel, setHunterLevel] = useState(149);
@@ -164,8 +178,41 @@ export default function App() {
     setIsDark(prev => !prev);
   };
 
+  // View Switcher (Portal / Professional / Something Cool)
+  const handleSelectView = (view) => {
+    setActiveView(view);
+    sessionStorage.setItem('portfolio_view', view);
+    const newUrl = new URL(window.location.href);
+    if (view === 'portal') {
+      newUrl.searchParams.delete('view');
+    } else {
+      newUrl.searchParams.set('view', view);
+    }
+    window.history.replaceState({}, '', newUrl);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // 1. Choice Gateway Portal Screen
+  if (activeView === 'portal') {
+    return <GatewayPortal onSelect={handleSelectView} />;
+  }
+
+  // 2. High-End Professional Portfolio Screen
+  if (activeView === 'professional') {
+    return (
+      <>
+        <ProfessionalPortfolio onSwitchMode={handleSelectView} />
+        <ExperienceSwitcherPill currentView={activeView} onSwitchView={handleSelectView} />
+      </>
+    );
+  }
+
+  // 3. Anime Combat HUD (Something Cool) Screen
   return (
     <div className="bg-surface text-on-surface antialiased selection:bg-secondary selection:text-on-secondary transition-colors duration-500 relative min-h-screen">
+      
+      {/* Floating Experience Switcher Pill */}
+      <ExperienceSwitcherPill currentView={activeView} onSwitchView={handleSelectView} />
       
       {/* Background WebGL Shader */}
       <BackgroundShader />
